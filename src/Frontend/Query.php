@@ -284,13 +284,8 @@ final class Query {
 			}
 		}
 
-		$action_mode = $is_story ? (string) ( $meta['action_mode'] ?? 'default' ) : 'default';
-		if ( 'default' === $action_mode ) {
-			$action_mode = $config['open_in_modal'] ? 'modal' : 'link';
-		}
-		if ( $is_password_locked ) {
-			$action_mode = 'link';
-		}
+		// Al hacer clic en un hito, abrir siempre el popup con información (salvo si está protegido con contraseña).
+		$action_mode = $is_password_locked ? 'link' : 'modal';
 
 		$custom_link = $is_story ? (string) ( $meta['custom_link'] ?? '' ) : '';
 		$permalink   = '' !== $custom_link ? $custom_link : (string) get_permalink( $post_id );
@@ -316,6 +311,11 @@ final class Query {
 			}
 		}
 
+		// Color de acento ligado prioritariamente al color del Badge elegido.
+		$resolved_accent = '' !== $badge_color
+			? $badge_color
+			: ( $is_story ? (string) ( $meta['accent_color'] ?? '' ) : '' );
+
 		return [
 			'id'                 => $post_id,
 			'title'              => get_the_title( $post_id ),
@@ -334,7 +334,7 @@ final class Query {
 			'gallery'            => $gallery,
 			'video_url'          => $is_password_locked ? '' : (string) ( $meta['video_url'] ?? '' ),
 			'video_poster'       => $is_password_locked ? '' : (string) ( $meta['video_poster'] ?? $featured_url ),
-			'accent_color'       => $is_story ? (string) ( $meta['accent_color'] ?? '' ) : '',
+			'accent_color'       => $resolved_accent,
 			'badge_slug'         => $badge_slug,
 			'badge_text'         => $badge_text,
 			'badge_color'        => $badge_color,

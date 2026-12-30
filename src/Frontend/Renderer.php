@@ -379,14 +379,26 @@ final class Renderer {
 			$group_slug = sanitize_title( (string) $item['group_label'] );
 			$badge_slug = (string) ( $item['badge_slug'] ?? '' );
 			$search_str = strtolower( wp_strip_all_tags( $item['title'] . ' ' . $item['date_label'] . ' ' . $item['badge_text'] . ' ' . $item['excerpt'] ) );
-			$accent_val = '' !== $item['accent_color'] ? $item['accent_color'] : ( ! empty( $item['badge_color'] ) ? (string) $item['badge_color'] : '' );
-			$accent     = '' !== $accent_val ? '--ldtwp-item-accent:' . $accent_val . ';' : '';
-			$badge_style = '';
-			if ( ! empty( $item['badge_color'] ) ) {
-				$badge_style .= 'background:' . $item['badge_color'] . ';';
+			$accent_val = '' !== $item['badge_color'] ? (string) $item['badge_color'] : (string) $item['accent_color'];
+
+			// Paleta adaptativa para que el fondo de la tarjeta sea el color del badge y el texto siempre sea legible.
+			$item_vars       = '';
+			$card_tone_class = '';
+			if ( '' !== $accent_val ) {
+				$palette = Options::get_adaptive_palette( $accent_val );
+				$node_fg = $palette['text'];
+				$item_vars .= '--ldtwp-item-accent:' . $accent_val . ';';
+				$item_vars .= '--ldtwp-node-fg:' . $node_fg . ';';
 			}
-			if ( ! empty( $item['badge_text_color'] ) ) {
-				$badge_style .= 'color:' . $item['badge_text_color'] . ';';
+
+			if ( '' !== $item['badge_color'] ) {
+				$palette         = Options::get_adaptive_palette( (string) $item['badge_color'] );
+				$card_tone_class = ' ldtwp-card-tinted';
+				$item_vars      .= '--ldtwp-item-card-bg:' . $item['badge_color'] . ';';
+				$item_vars      .= '--ldtwp-item-card-text:' . $palette['text'] . ';';
+				$item_vars      .= '--ldtwp-item-card-muted:' . $palette['muted'] . ';';
+				$item_vars      .= '--ldtwp-item-chip-bg:' . $palette['chip_bg'] . ';';
+				$item_vars      .= '--ldtwp-item-border:' . $palette['border'] . ';';
 			}
 
 			$modal_payload = wp_json_encode(
@@ -394,21 +406,20 @@ final class Renderer {
 					'title'        => $item['title'],
 					'date'         => $item['date_label'],
 					'badge'        => $item['badge_text'],
+					'badge_color'  => $item['badge_color'],
 					'content'      => $item['full_content'],
 					'media_type'   => $item['media_type'],
 					'featured_url' => $item['featured_url'],
 					'gallery'      => $item['gallery'],
 					'video_url'    => $item['video_url'],
 					'video_poster' => $item['video_poster'],
-					'permalink'    => $item['permalink'],
-					'new_tab'      => $item['link_new_tab'],
 				]
 			);
 			?>
 			<article
 				class="ldtwp-item <?php echo esc_attr( $side_class ); ?>"
 				role="listitem"
-				style="<?php echo esc_attr( $accent ); ?>"
+				style="<?php echo esc_attr( $item_vars ); ?>"
 				data-group="<?php echo esc_attr( $group_slug ); ?>"
 				data-year="<?php echo esc_attr( (string) $item['signed_year'] ); ?>"
 				data-badge="<?php echo esc_attr( $badge_slug ); ?>"
@@ -417,22 +428,26 @@ final class Renderer {
 				<div class="ldtwp-node" aria-hidden="true">
 					<?php if ( '' !== $item['icon_image'] ) : ?>
 						<img src="<?php echo esc_url( $item['icon_image'] ); ?>" alt="" class="ldtwp-node-img" loading="lazy" />
-					<?php elseif ( 'roadmap' === $config['layout'] ) : ?>
-						<span class="ldtwp-node-num"><?php echo esc_html( (string) ( $global_idx + 1 ) ); ?></span>
-					<?php else : ?>
-						<?php $icon_key = isset( $icons[ $item['icon'] ] ) ? $item['icon'] : 'dot'; ?>
-						<svg viewBox="0 0 24 24" width="16" height="16"><?php echo wp_kses( $icons[ $icon_key ]['path'], $allowed_svg ); ?></svg>
 					<?php endif; ?>
+					<span class="ldtwp-node-year"><?php echo esc_html( (string) $item['group_label'] ); ?></span>
 				</div>
 
-				<div class="ldtwp-card">
+				<div
+					class="ldtwp-card<?php echo esc_attr( $card_tone_class ); ?><?php echo 'modal' === $item['action_mode'] ? ' ldtwp-card-clickable ldtwp-open-modal' : ''; ?>"
+					<?php if ( 'modal' === $item['action_mode'] ) : ?>
+						role="button"
+						tabindex="0"
+						data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Ver detalle de %s', 'linea-de-tiempo-wp' ), $item['title'] ) ); ?>"
+					<?php endif; ?>
+				>
 					<header class="ldtwp-card-header">
 						<div class="ldtwp-meta-row">
 							<time class="ldtwp-date" datetime="<?php echo esc_attr( $item['iso_date'] ); ?>">
 								<?php echo esc_html( $item['date_label'] ); ?>
 							</time>
 							<?php if ( '' !== $item['badge_text'] ) : ?>
-								<span class="ldtwp-badge" <?php echo '' !== $badge_style ? 'style="' . esc_attr( $badge_style ) . '"' : ''; ?>><?php echo esc_html( $item['badge_text'] ); ?></span>
+								<span class="ldtwp-badge"><?php echo esc_html( $item['badge_text'] ); ?></span>
 							<?php endif; ?>
 						</div>
 						<?php if ( '' !== $item['step_sublabel'] ) : ?>
@@ -440,17 +455,7 @@ final class Renderer {
 						<?php endif; ?>
 
 						<h3 class="ldtwp-title">
-							<?php if ( 'modal' === $item['action_mode'] ) : ?>
-								<button type="button" class="ldtwp-title-btn ldtwp-open-modal" data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>">
-									<?php echo esc_html( $item['title'] ); ?>
-								</button>
-							<?php elseif ( 'link' === $item['action_mode'] ) : ?>
-								<a href="<?php echo esc_url( $item['permalink'] ); ?>" <?php echo $item['link_new_tab'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
-									<?php echo esc_html( $item['title'] ); ?>
-								</a>
-							<?php else : ?>
-								<?php echo esc_html( $item['title'] ); ?>
-							<?php endif; ?>
+							<?php echo esc_html( $item['title'] ); ?>
 						</h3>
 					</header>
 
@@ -462,19 +467,12 @@ final class Renderer {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( 'none' !== $item['action_mode'] ) : ?>
+					<?php if ( 'modal' === $item['action_mode'] ) : ?>
 						<footer class="ldtwp-card-footer">
-							<?php if ( 'modal' === $item['action_mode'] ) : ?>
-								<button type="button" class="ldtwp-read-more ldtwp-open-modal" data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>">
-									<span><?php echo esc_html( $read_more_txt ); ?></span>
-									<span aria-hidden="true">&rarr;</span>
-								</button>
-							<?php elseif ( 'link' === $item['action_mode'] ) : ?>
-								<a class="ldtwp-read-more" href="<?php echo esc_url( $item['permalink'] ); ?>" <?php echo $item['link_new_tab'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
-									<span><?php echo esc_html( $read_more_txt ); ?></span>
-									<span aria-hidden="true">&rarr;</span>
-								</a>
-							<?php endif; ?>
+							<span class="ldtwp-read-more">
+								<span><?php echo esc_html( $read_more_txt ); ?></span>
+								<span aria-hidden="true">&rarr;</span>
+							</span>
 						</footer>
 					<?php endif; ?>
 				</div>
@@ -613,9 +611,6 @@ final class Renderer {
 				<h2 class="ldtwp-modal-title" id="<?php echo esc_attr( $uid . '-modal-title' ); ?>"></h2>
 				<div class="ldtwp-modal-media"></div>
 				<div class="ldtwp-modal-content"></div>
-				<div class="ldtwp-modal-footer">
-					<a class="ldtwp-modal-link" href="#" hidden><?php esc_html_e( 'Abrir enlace completo', 'linea-de-tiempo-wp' ); ?> &rarr;</a>
-				</div>
 			</div>
 		</div>
 		<?php

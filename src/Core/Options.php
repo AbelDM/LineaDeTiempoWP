@@ -94,7 +94,7 @@ final class Options {
 				'slug'       => 'contexto',
 				'label'      => 'CONTEXTO',
 				'color'      => '#F472B6',
-				'text_color' => '#ffffff',
+				'text_color' => '#0f172a',
 			],
 			[
 				'slug'       => 'acciones',
@@ -214,6 +214,59 @@ final class Options {
 		$defaults = self::get_defaults();
 		update_option( self::OPTION_KEY, $defaults, false );
 		return $defaults;
+	}
+
+	/**
+	 * Calcula automáticamente el color de texto de mayor contraste (WCAG) para un color de fondo HEX/RGB.
+	 *
+	 * @param string $bg_color Color de fondo.
+	 * @return array{text: string, muted: string, chip_bg: string, border: string, is_light: bool}
+	 */
+	public static function get_adaptive_palette( string $bg_color ): array {
+		$r = 79;
+		$g = 70;
+		$b = 229;
+
+		$bg_color = trim( $bg_color );
+		if ( preg_match( '/^#([a-f0-9]{6})$/i', $bg_color, $m ) ) {
+			$r = hexdec( substr( $m[1], 0, 2 ) );
+			$g = hexdec( substr( $m[1], 2, 2 ) );
+			$b = hexdec( substr( $m[1], 4, 2 ) );
+		} elseif ( preg_match( '/^#([a-f0-9]{3})$/i', $bg_color, $m ) ) {
+			$r = hexdec( str_repeat( $m[1][0], 2 ) );
+			$g = hexdec( str_repeat( $m[1][1], 2 ) );
+			$b = hexdec( str_repeat( $m[1][2], 2 ) );
+		} elseif ( preg_match( '/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i', $bg_color, $m ) ) {
+			$r = min( 255, (int) $m[1] );
+			$g = min( 255, (int) $m[2] );
+			$b = min( 255, (int) $m[3] );
+		}
+
+		// Luminancia relativa sRGB (WCAG 2.1).
+		$to_linear = static function ( int $c ): float {
+			$s = $c / 255;
+			return $s <= 0.03928 ? $s / 12.92 : pow( ( $s + 0.055 ) / 1.055, 2.4 );
+		};
+		$luminance = ( 0.2126 * $to_linear( $r ) ) + ( 0.7152 * $to_linear( $g ) ) + ( 0.0722 * $to_linear( $b ) );
+		$is_light  = $luminance > 0.32;
+
+		if ( $is_light ) {
+			return [
+				'text'     => '#0f172a',
+				'muted'    => 'rgba(15, 23, 42, 0.80)',
+				'chip_bg'  => 'rgba(15, 23, 42, 0.12)',
+				'border'   => 'rgba(15, 23, 42, 0.18)',
+				'is_light' => true,
+			];
+		}
+
+		return [
+			'text'     => '#ffffff',
+			'muted'    => 'rgba(255, 255, 255, 0.88)',
+			'chip_bg'  => 'rgba(255, 255, 255, 0.18)',
+			'border'   => 'rgba(255, 255, 255, 0.24)',
+			'is_light' => false,
+		];
 	}
 
 	/**

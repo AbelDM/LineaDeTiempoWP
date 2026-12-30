@@ -323,7 +323,6 @@
 			const mBadge = modal.querySelector('.ldtwp-modal-badge');
 			const mMedia = modal.querySelector('.ldtwp-modal-media');
 			const mContent = modal.querySelector('.ldtwp-modal-content');
-			const mLink = modal.querySelector('.ldtwp-modal-link');
 			let lastTrigger = null;
 
 			const closeModal = () => {
@@ -339,6 +338,7 @@
 				mDate.textContent = data.date || '';
 				if (data.badge) {
 					mBadge.textContent = data.badge;
+					mBadge.style.background = data.badge_color || '';
 					mBadge.hidden = false;
 				} else {
 					mBadge.hidden = true;
@@ -391,14 +391,6 @@
 				}
 
 				mContent.innerHTML = data.content || '';
-				if (data.permalink) {
-					mLink.href = data.permalink;
-					mLink.target = data.new_tab ? '_blank' : '_self';
-					mLink.rel = data.new_tab ? 'noopener noreferrer' : '';
-					mLink.hidden = false;
-				} else {
-					mLink.hidden = true;
-				}
 
 				modal.hidden = false;
 				document.body.style.overflow = 'hidden';
@@ -406,11 +398,25 @@
 			};
 
 			wrapper.addEventListener('click', (e) => {
-				const btn = e.target.closest('.ldtwp-open-modal');
-				if (!btn) return;
+				if (e.target.closest('.ldtwp-gal-btn, .ldtwp-video-play, a, input, form')) return;
+				const trigger = e.target.closest('.ldtwp-open-modal');
+				if (!trigger) return;
 				try {
-					const payload = JSON.parse(btn.getAttribute('data-modal') || '{}');
-					openModal(payload, btn);
+					const payload = JSON.parse(trigger.getAttribute('data-modal') || '{}');
+					openModal(payload, trigger);
+				} catch {
+					// Ignorar JSON inválido.
+				}
+			});
+
+			wrapper.addEventListener('keydown', (e) => {
+				if (e.key !== 'Enter' && e.key !== ' ') return;
+				const trigger = e.target.closest('.ldtwp-card-clickable.ldtwp-open-modal');
+				if (!trigger) return;
+				e.preventDefault();
+				try {
+					const payload = JSON.parse(trigger.getAttribute('data-modal') || '{}');
+					openModal(payload, trigger);
 				} catch {
 					// Ignorar JSON inválido.
 				}

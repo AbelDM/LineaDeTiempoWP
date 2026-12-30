@@ -3,7 +3,7 @@
  * Plugin Name:       LineaDeTiempoWP
  * Plugin URI:        https://github.com/AbelDM/LineaDeTiempoWP
  * Description:       Plugin profesional de líneas de tiempo interactivas para WordPress con 6 layouts responsivos, 6+ skins, modo oscuro automático, fechas históricas (A.C./D.C. y anteriores a 1970), buscador en vivo, navegador por años, carga diferida multimedia, Schema.org JSON-LD y soporte para Gutenberg, Elementor y WPBakery.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Abel Daza
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LDTWP_VERSION', '1.1.0' );
+define( 'LDTWP_VERSION', '1.2.0' );
 define( 'LDTWP_FILE', __FILE__ );
 define( 'LDTWP_BASENAME', plugin_basename( __FILE__ ) );
 define( 'LDTWP_PATH', plugin_dir_path( __FILE__ ) );

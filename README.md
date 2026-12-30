@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.1.0`
+- **Versión actual:** `1.2.0`
 
 ---
 
@@ -112,6 +112,13 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.2.0 — Año en Marcador Centrado, Tarjetas con Color de Badge y Popup Directo
+- **Año prominente en el marcador de la línea:** el año o etapa del hito se muestra grande y en negrita dentro del marcador sobre el eje central.
+- **Marcador centrado verticalmente:** el marcador se alinea al centro vertical exacto de cada tarjeta en escritorio y móvil.
+- **Tarjetas con color del Badge y contraste adaptativo WCAG:** el fondo de cada tarjeta adopta el color del Badge seleccionado y ajusta automáticamente sus textos, fechas y botones para garantizar legibilidad.
+- **Color de acento enlazado al Badge:** seleccionar un Badge en el editor sincroniza automáticamente el color de acento individual de la historia.
+- **Clic directo a Popup informativo:** hacer clic en cualquier hito abre únicamente el popup con su información completa (sin enlace externo).
 
 ### 1.1.0 — Mejora Estética, Badges Configurables y Buscador Compacto
 - **Aplicación garantizada de colores, fuentes y botones:** inyección de variables CSS `--ldtwp-*` vía `wp_add_inline_style`, carga condicional de Google Fonts (`Inter`, `Poppins`, `Plus Jakarta Sans`) y resets aislados contra estilos de temas WordPress.

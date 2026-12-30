@@ -277,16 +277,21 @@ final class Metaboxes {
 					<div class="ldtwp-field">
 						<label for="ldtwp_badge_slug"><strong><?php esc_html_e( 'Etiqueta destacada (Badge)', 'linea-de-tiempo-wp' ); ?></strong></label>
 						<?php $configured_badges = Options::get( 'badges', Options::get_default_badges() ); ?>
-						<select id="ldtwp_badge_slug" name="ldtwp_badge_slug" class="ldtwp-select">
-							<option value=""><?php esc_html_e( '— Ningún badge predefinido —', 'linea-de-tiempo-wp' ); ?></option>
+						<select id="ldtwp_badge_slug" name="ldtwp_badge_slug" class="ldtwp-select" data-ldtwp-badge-select>
+							<option value="" data-badge-color=""><?php esc_html_e( '— Ningún badge predefinido —', 'linea-de-tiempo-wp' ); ?></option>
 							<?php if ( is_array( $configured_badges ) ) : ?>
 								<?php foreach ( $configured_badges as $b ) : ?>
-									<option value="<?php echo esc_attr( (string) $b['slug'] ); ?>" <?php selected( $meta['badge_slug'], (string) $b['slug'] ); ?>>
+									<option
+										value="<?php echo esc_attr( (string) $b['slug'] ); ?>"
+										data-badge-color="<?php echo esc_attr( (string) ( $b['color'] ?? '' ) ); ?>"
+										<?php selected( $meta['badge_slug'], (string) $b['slug'] ); ?>
+									>
 										<?php echo esc_html( (string) $b['label'] ); ?>
 									</option>
 								<?php endforeach; ?>
 							<?php endif; ?>
 						</select>
+						<p class="description"><?php esc_html_e( 'El color de acento individual y el fondo de la tarjeta se enlazan automáticamente al color del badge elegido.', 'linea-de-tiempo-wp' ); ?></p>
 						<input type="text" id="ldtwp_badge_text" name="ldtwp_badge_text" value="<?php echo esc_attr( $meta['badge_text'] ); ?>" class="ldtwp-input" style="margin-top:0.45rem;" placeholder="<?php esc_attr_e( 'O escribe una etiqueta personalizada (opcional)', 'linea-de-tiempo-wp' ); ?>" />
 					</div>
 				</div>
@@ -398,6 +403,19 @@ final class Metaboxes {
 
 		$badge_slug = isset( $_POST['ldtwp_badge_slug'] ) ? sanitize_title( wp_unslash( $_POST['ldtwp_badge_slug'] ) ) : '';
 		$badge_text = isset( $_POST['ldtwp_badge_text'] ) ? sanitize_text_field( wp_unslash( $_POST['ldtwp_badge_text'] ) ) : '';
+
+		// Enlazar automáticamente el color de acento individual al color del Badge elegido.
+		if ( '' !== $badge_slug ) {
+			$configured_badges = Options::get( 'badges', Options::get_default_badges() );
+			if ( is_array( $configured_badges ) ) {
+				foreach ( $configured_badges as $b ) {
+					if ( (string) ( $b['slug'] ?? '' ) === $badge_slug && ! empty( $b['color'] ) ) {
+						$accent_color = Options::sanitize_color( $b['color'], $accent_color );
+						break;
+					}
+				}
+			}
+		}
 
 		$icon = isset( $_POST['ldtwp_icon'] ) ? sanitize_key( wp_unslash( $_POST['ldtwp_icon'] ) ) : 'dot';
 		if ( ! array_key_exists( $icon, self::get_preset_icons() ) ) {

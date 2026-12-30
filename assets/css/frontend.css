@@ -333,7 +333,7 @@
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: 20px;
+	left: 38px;
 	width: 4px;
 	border-radius: 999px;
 	background: var(--ldtwp-line);
@@ -358,7 +358,7 @@
 
 .ldtwp-item {
 	position: relative;
-	padding-left: 56px;
+	padding-left: 96px;
 }
 
 .ldtwp-item.is-filtered-out {
@@ -367,30 +367,38 @@
 
 .ldtwp-node {
 	position: absolute;
-	left: 2px;
-	top: 22px;
-	width: 40px;
-	height: 40px;
-	border-radius: 50%;
+	left: 40px;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	min-width: 76px;
+	height: 44px;
+	padding: 0 14px;
+	gap: 6px;
+	border-radius: 999px;
 	background: var(--ldtwp-item-accent, var(--ldtwp-primary));
-	color: #ffffff;
-	display: flex;
+	color: var(--ldtwp-node-fg, #ffffff);
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 0 0 5px var(--ldtwp-card-bg), 0 8px 18px -4px rgba(15, 23, 42, 0.25);
-	z-index: 2;
+	box-shadow: 0 0 0 5px var(--ldtwp-card-bg), 0 8px 20px -4px rgba(15, 23, 42, 0.28);
+	z-index: 3;
 	overflow: hidden;
 }
 
 .ldtwp-node-img {
-	width: 100%;
-	height: 100%;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
 	object-fit: cover;
+	flex: 0 0 24px;
 }
 
-.ldtwp-node-num {
-	font-weight: 800;
-	font-size: 0.9rem;
+.ldtwp-node-year {
+	font-size: 1.05rem;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	line-height: 1;
+	white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -407,9 +415,53 @@
 	transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.ldtwp-wrapper .ldtwp-card-clickable {
+	cursor: pointer;
+}
+
 .ldtwp-wrapper .ldtwp-card:hover {
 	transform: translateY(-4px);
 	box-shadow: var(--ldtwp-shadow-hover);
+}
+
+/* Tarjeta teñida con el color del Badge y texto adaptado automáticamente para máxima legibilidad */
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted {
+	background: var(--ldtwp-item-card-bg) !important;
+	color: var(--ldtwp-item-card-text) !important;
+	border: 1px solid var(--ldtwp-item-border) !important;
+	border-top-width: 1px !important;
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-title,
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-sublabel {
+	color: var(--ldtwp-item-card-text) !important;
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-body,
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-body p {
+	color: var(--ldtwp-item-card-muted) !important;
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-date,
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-badge {
+	background: var(--ldtwp-item-chip-bg) !important;
+	color: var(--ldtwp-item-card-text) !important;
+	border: 1px solid var(--ldtwp-item-border);
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-card-footer {
+	border-top-color: var(--ldtwp-item-border);
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-read-more {
+	background: var(--ldtwp-item-chip-bg) !important;
+	color: var(--ldtwp-item-card-text) !important;
+	border-color: var(--ldtwp-item-border) !important;
+}
+
+.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted:hover .ldtwp-read-more {
+	background: var(--ldtwp-item-card-text) !important;
+	color: var(--ldtwp-item-card-bg) !important;
 }
 
 .ldtwp-meta-row {
@@ -653,38 +705,44 @@
 
 	.ldtwp-layout-vertical-both .ldtwp-item.ldtwp-side-left {
 		align-self: flex-start;
-		padding-right: 44px;
+		padding-right: 62px;
 	}
 
 	.ldtwp-layout-vertical-both .ldtwp-item.ldtwp-side-right {
 		align-self: flex-end;
-		padding-left: 44px;
+		padding-left: 62px;
 	}
 
 	.ldtwp-layout-vertical-both .ldtwp-item.ldtwp-side-left .ldtwp-node {
 		left: auto;
-		right: -20px;
+		right: 0;
+		top: 50%;
+		transform: translate(50%, -50%);
 	}
 
 	.ldtwp-layout-vertical-both .ldtwp-item.ldtwp-side-right .ldtwp-node {
-		left: -20px;
+		left: 0;
+		top: 50%;
+		transform: translate(-50%, -50%);
 	}
 }
 
 /* 2. Vertical a un solo lado (Derecha) */
 .ldtwp-layout-vertical-right .ldtwp-axis {
 	left: auto;
-	right: 20px;
+	right: 38px;
 }
 
 .ldtwp-layout-vertical-right .ldtwp-item {
 	padding-left: 0;
-	padding-right: 56px;
+	padding-right: 96px;
 }
 
 .ldtwp-layout-vertical-right .ldtwp-node {
 	left: auto;
-	right: 2px;
+	right: 40px;
+	top: 50%;
+	transform: translate(50%, -50%);
 }
 
 /* 3. Vertical compacto (Masonry / 2 columnas escalonadas) */
@@ -697,7 +755,7 @@
 	.ldtwp-layout-vertical-compact .ldtwp-items {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: 64px;
+		column-gap: 112px;
 		row-gap: calc(var(--ldtwp-spacing) * 0.55);
 	}
 
@@ -711,11 +769,15 @@
 
 	.ldtwp-layout-vertical-compact .ldtwp-item:nth-child(odd) .ldtwp-node {
 		left: auto;
-		right: -52px;
+		right: -56px;
+		top: 50%;
+		transform: translate(50%, -50%);
 	}
 
 	.ldtwp-layout-vertical-compact .ldtwp-item:nth-child(even) .ldtwp-node {
-		left: -52px;
+		left: -56px;
+		top: 50%;
+		transform: translate(-50%, -50%);
 	}
 }
 
@@ -807,12 +869,13 @@
 	flex: 0 0 min(360px, 84vw);
 	scroll-snap-align: start;
 	padding-left: 0;
-	padding-top: 56px;
+	padding-top: 62px;
 }
 
 .ldtwp-layout-horizontal .ldtwp-node {
-	top: 0;
-	left: 24px;
+	top: 22px;
+	left: 50%;
+	transform: translate(-50%, -50%);
 }
 
 /* 5. Paso a paso / Roadmap */
@@ -929,30 +992,37 @@
 	}
 
 	.ldtwp-axis {
-		left: 16px;
+		left: 32px;
 	}
 
 	.ldtwp-item {
-		padding-left: 44px;
+		padding-left: 78px;
 	}
 
 	.ldtwp-node {
-		left: 0;
-		width: 34px;
-		height: 34px;
-		top: 18px;
+		left: 34px;
+		min-width: 62px;
+		height: 36px;
+		padding: 0 10px;
+		top: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.ldtwp-node-year {
+		font-size: 0.88rem;
 	}
 
 	.ldtwp-layout-vertical-right .ldtwp-axis {
-		right: 16px;
+		right: 32px;
 	}
 
 	.ldtwp-layout-vertical-right .ldtwp-item {
-		padding-right: 44px;
+		padding-right: 78px;
 	}
 
 	.ldtwp-layout-vertical-right .ldtwp-node {
-		right: 0;
+		right: 34px;
+		transform: translate(50%, -50%);
 	}
 
 	.ldtwp-wrapper .ldtwp-card {

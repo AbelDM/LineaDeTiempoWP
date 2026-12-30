@@ -192,6 +192,24 @@
 			});
 		});
 
+		// Enlazar automáticamente el color de acento individual al Badge seleccionado.
+		const badgeSelect = box.querySelector('[data-ldtwp-badge-select]');
+		const accentInput = document.getElementById('ldtwp_accent_color');
+		const accentPicker = document.getElementById('ldtwp_accent_color_picker');
+		if (badgeSelect && accentInput) {
+			const syncFromBadge = () => {
+				const selected = badgeSelect.options[badgeSelect.selectedIndex];
+				const badgeColor = selected?.getAttribute('data-badge-color') || '';
+				if (badgeColor) {
+					accentInput.value = badgeColor;
+					if (accentPicker && /^#[0-9a-fA-F]{6}$/.test(badgeColor)) {
+						accentPicker.value = badgeColor;
+					}
+				}
+			};
+			badgeSelect.addEventListener('change', syncFromBadge);
+		}
+
 		// Botones de media individual.
 		box.querySelectorAll('[data-ldtwp-media-target]').forEach((btn) => {
 			btn.addEventListener('click', () => {
