@@ -119,6 +119,7 @@ final class Options {
 			'default_order'        => 'DESC',
 			'default_orderby'      => 'date_meta',
 			'default_per_page'     => 10,
+			'horizontal_visible'   => 3,
 			'pagination_type'      => 'load_more',
 			'date_format'          => 'd M Y',
 			'content_mode'         => 'excerpt',
@@ -148,7 +149,7 @@ final class Options {
 			'body_size'            => 15,
 			'date_size'            => 13,
 			'item_spacing'         => 32,
-			'container_max_width'  => 1140,
+			'container_max_width'  => 1360,
 
 			// Funcionalidades superiores y Avanzado.
 			'scroll_progress'      => true,
@@ -327,7 +328,8 @@ final class Options {
 		$orderby = sanitize_key( (string) ( $input['default_orderby'] ?? $defaults['default_orderby'] ) );
 		$clean['default_orderby'] = in_array( $orderby, [ 'date_meta', 'manual', 'post_date', 'title' ], true ) ? $orderby : 'date_meta';
 
-		$clean['default_per_page'] = max( 1, min( 200, absint( $input['default_per_page'] ?? $defaults['default_per_page'] ) ) );
+		$clean['default_per_page']   = max( 1, min( 200, absint( $input['default_per_page'] ?? $defaults['default_per_page'] ) ) );
+		$clean['horizontal_visible'] = max( 1, min( 6, absint( $input['horizontal_visible'] ?? $defaults['horizontal_visible'] ) ) );
 
 		$pagination = sanitize_key( (string) ( $input['pagination_type'] ?? $defaults['pagination_type'] ) );
 		$clean['pagination_type'] = in_array( $pagination, [ 'load_more', 'classic', 'none' ], true ) ? $pagination : 'load_more';
@@ -388,7 +390,7 @@ final class Options {
 		$clean['body_size']           = max( 12, min( 24, absint( $input['body_size'] ?? $defaults['body_size'] ) ) );
 		$clean['date_size']           = max( 10, min( 20, absint( $input['date_size'] ?? $defaults['date_size'] ) ) );
 		$clean['item_spacing']        = max( 12, min( 96, absint( $input['item_spacing'] ?? $defaults['item_spacing'] ) ) );
-		$clean['container_max_width'] = max( 600, min( 1920, absint( $input['container_max_width'] ?? $defaults['container_max_width'] ) ) );
+		$clean['container_max_width'] = max( 600, min( 2400, absint( $input['container_max_width'] ?? $defaults['container_max_width'] ) ) );
 
 		// Funciones avanzadas y SEO.
 		$clean['scroll_progress']   = ! empty( $input['scroll_progress'] );

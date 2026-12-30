@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.2.0`
+- **Versión actual:** `1.3.0`
 
 ---
 
@@ -84,6 +84,7 @@ Ejemplo avanzado con parámetros:
 | `orderby` | `date_meta`, `manual`, `post_date`, `title` | Criterio de ordenación |
 | `order` | `DESC`, `ASC` | Dirección del orden |
 | `per_page` | `1` – `200` | Historias por página |
+| `horizontal_visible` | `1` – `6` | Tarjetas visibles simultáneamente en el layout Horizontal |
 | `pagination` | `load_more`, `classic`, `none` | Tipo de paginación |
 | `dark_mode` | `auto`, `light`, `dark` | Esquema de color |
 | `animation` | `fade-up`, `fade`, `slide`, `zoom`, `none` | Animación `IntersectionObserver` |
@@ -112,6 +113,12 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.3.0 — Tarjetas Uniformes Blancas, Línea Más Ancha y Columnas en Horizontal
+- **Tarjetas del mismo tamaño:** altura uniforme (`min-height: 230px`, `height: 100%` en grid/carrusel), recorte limpio de título/extracto y pie alineado al fondo.
+- **Línea de tiempo más ancha:** contenedor ampliado por defecto a `1360px` (configurable hasta `2400px`) y eje más visible (`6px`).
+- **Tarjetas blancas + color del Badge en marcador y etiqueta:** las tarjetas mantienen fondo blanco limpio (o modo oscuro si el visitante lo activa), mientras el marcador del eje y la etiqueta Badge dentro de la tarjeta muestran el color del Badge elegido con contraste automático.
+- **Tarjetas visibles en Horizontal configurables (1–6):** disponible en Ajustes, Generador Visual, shortcode (`horizontal_visible="3"`), Gutenberg, Elementor y WPBakery.
 
 ### 1.2.0 — Año en Marcador Centrado, Tarjetas con Color de Badge y Popup Directo
 - **Año prominente en el marcador de la línea:** el año o etapa del hito se muestra grande y en negrita dentro del marcador sobre el eje central.

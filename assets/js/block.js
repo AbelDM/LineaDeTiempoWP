@@ -93,6 +93,13 @@
 							min: 1,
 							max: 50,
 							onChange: (val) => setAttributes({ per_page: val }),
+						}),
+						el(RangeControl, {
+							label: 'Tarjetas visibles en Horizontal',
+							value: attributes.horizontal_visible || 3,
+							min: 1,
+							max: 6,
+							onChange: (val) => setAttributes({ horizontal_visible: val }),
 						})
 					),
 					el(

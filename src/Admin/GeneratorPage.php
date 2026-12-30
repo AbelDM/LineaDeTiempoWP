@@ -129,13 +129,17 @@ final class GeneratorPage {
 							<input type="number" id="gen_per_page" data-gen-attr="per_page" value="<?php echo esc_attr( (string) $opts['default_per_page'] ); ?>" min="1" max="100" class="ldtwp-input" />
 						</div>
 						<div class="ldtwp-field">
-							<label for="gen_dark_mode"><strong><?php esc_html_e( 'Modo Oscuro', 'linea-de-tiempo-wp' ); ?></strong></label>
-							<select id="gen_dark_mode" data-gen-attr="dark_mode" class="ldtwp-select">
-								<option value="auto" <?php selected( $opts['dark_mode'], 'auto' ); ?>><?php esc_html_e( 'Automático', 'linea-de-tiempo-wp' ); ?></option>
-								<option value="light" <?php selected( $opts['dark_mode'], 'light' ); ?>><?php esc_html_e( 'Claro', 'linea-de-tiempo-wp' ); ?></option>
-								<option value="dark" <?php selected( $opts['dark_mode'], 'dark' ); ?>><?php esc_html_e( 'Oscuro', 'linea-de-tiempo-wp' ); ?></option>
-							</select>
+							<label for="gen_horizontal_visible"><strong><?php esc_html_e( 'Tarjetas en Horizontal (1–6)', 'linea-de-tiempo-wp' ); ?></strong></label>
+							<input type="number" id="gen_horizontal_visible" data-gen-attr="horizontal_visible" value="<?php echo esc_attr( (string) $opts['horizontal_visible'] ); ?>" min="1" max="6" class="ldtwp-input" />
 						</div>
+					</div>
+					<div class="ldtwp-field">
+						<label for="gen_dark_mode"><strong><?php esc_html_e( 'Modo Oscuro', 'linea-de-tiempo-wp' ); ?></strong></label>
+						<select id="gen_dark_mode" data-gen-attr="dark_mode" class="ldtwp-select">
+							<option value="auto" <?php selected( $opts['dark_mode'], 'auto' ); ?>><?php esc_html_e( 'Automático', 'linea-de-tiempo-wp' ); ?></option>
+							<option value="light" <?php selected( $opts['dark_mode'], 'light' ); ?>><?php esc_html_e( 'Claro', 'linea-de-tiempo-wp' ); ?></option>
+							<option value="dark" <?php selected( $opts['dark_mode'], 'dark' ); ?>><?php esc_html_e( 'Oscuro', 'linea-de-tiempo-wp' ); ?></option>
+						</select>
 					</div>
 
 					<div class="ldtwp-field">

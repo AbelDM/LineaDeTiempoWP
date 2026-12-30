@@ -200,6 +200,12 @@ final class SettingsPage {
 								</div>
 
 								<div class="ldtwp-field">
+									<label for="ldtwp_horizontal_visible"><strong><?php esc_html_e( 'Tarjetas visibles en layout Horizontal (1–6)', 'linea-de-tiempo-wp' ); ?></strong></label>
+									<input type="number" id="ldtwp_horizontal_visible" name="ldtwp[horizontal_visible]" value="<?php echo esc_attr( (string) $opts['horizontal_visible'] ); ?>" min="1" max="6" class="ldtwp-input" />
+									<p class="description"><?php esc_html_e( 'Cantidad de tarjetas visibles simultáneamente en el carrusel horizontal en escritorio.', 'linea-de-tiempo-wp' ); ?></p>
+								</div>
+
+								<div class="ldtwp-field">
 									<label for="ldtwp_pagination_type"><strong><?php esc_html_e( 'Tipo de paginación', 'linea-de-tiempo-wp' ); ?></strong></label>
 									<select id="ldtwp_pagination_type" name="ldtwp[pagination_type]" class="ldtwp-select">
 										<option value="load_more" <?php selected( $opts['pagination_type'], 'load_more' ); ?>><?php esc_html_e( 'Botón AJAX "Cargar más" con Skeleton', 'linea-de-tiempo-wp' ); ?></option>
@@ -397,7 +403,7 @@ final class SettingsPage {
 
 								<div class="ldtwp-field">
 									<label for="ldtwp_container_max_width"><strong><?php esc_html_e( 'Ancho máximo del contenedor (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
-									<input type="number" id="ldtwp_container_max_width" name="ldtwp[container_max_width]" value="<?php echo esc_attr( (string) $opts['container_max_width'] ); ?>" min="600" max="1920" class="ldtwp-input" />
+									<input type="number" id="ldtwp_container_max_width" name="ldtwp[container_max_width]" value="<?php echo esc_attr( (string) $opts['container_max_width'] ); ?>" min="600" max="2400" class="ldtwp-input" />
 								</div>
 							</div>
 						</div>

@@ -21,13 +21,14 @@
 	--ldtwp-body-size: 15px;
 	--ldtwp-date-size: 13px;
 	--ldtwp-spacing: 32px;
-	--ldtwp-max-width: 1140px;
+	--ldtwp-max-width: 1360px;
+	--ldtwp-h-cols: 3;
 
 	position: relative;
 	width: 100%;
 	max-width: var(--ldtwp-max-width);
 	margin: 2rem auto;
-	padding: 0 1rem;
+	padding: 0 1.25rem;
 	font-family: var(--ldtwp-font) !important;
 	color: var(--ldtwp-card-text);
 	box-sizing: border-box;
@@ -334,7 +335,7 @@
 	top: 0;
 	bottom: 0;
 	left: 38px;
-	width: 4px;
+	width: 6px;
 	border-radius: 999px;
 	background: var(--ldtwp-line);
 	overflow: hidden;
@@ -405,6 +406,11 @@
    Card Styling (Modern, Crisp, Theme-Proof)
    ========================================================================== */
 .ldtwp-wrapper .ldtwp-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 230px;
+	height: 100%;
 	background: var(--ldtwp-card-bg);
 	color: var(--ldtwp-card-text);
 	border: 1px solid var(--ldtwp-border);
@@ -422,46 +428,6 @@
 .ldtwp-wrapper .ldtwp-card:hover {
 	transform: translateY(-4px);
 	box-shadow: var(--ldtwp-shadow-hover);
-}
-
-/* Tarjeta teñida con el color del Badge y texto adaptado automáticamente para máxima legibilidad */
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted {
-	background: var(--ldtwp-item-card-bg) !important;
-	color: var(--ldtwp-item-card-text) !important;
-	border: 1px solid var(--ldtwp-item-border) !important;
-	border-top-width: 1px !important;
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-title,
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-sublabel {
-	color: var(--ldtwp-item-card-text) !important;
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-body,
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-body p {
-	color: var(--ldtwp-item-card-muted) !important;
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-date,
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-badge {
-	background: var(--ldtwp-item-chip-bg) !important;
-	color: var(--ldtwp-item-card-text) !important;
-	border: 1px solid var(--ldtwp-item-border);
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-card-footer {
-	border-top-color: var(--ldtwp-item-border);
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted .ldtwp-read-more {
-	background: var(--ldtwp-item-chip-bg) !important;
-	color: var(--ldtwp-item-card-text) !important;
-	border-color: var(--ldtwp-item-border) !important;
-}
-
-.ldtwp-wrapper .ldtwp-card.ldtwp-card-tinted:hover .ldtwp-read-more {
-	background: var(--ldtwp-item-card-text) !important;
-	color: var(--ldtwp-item-card-bg) !important;
 }
 
 .ldtwp-meta-row {
@@ -511,6 +477,10 @@
 	line-height: 1.3 !important;
 	font-weight: 800 !important;
 	color: var(--ldtwp-card-text) !important;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
 }
 
 .ldtwp-wrapper .ldtwp-title a,
@@ -535,10 +505,15 @@
 	font-size: var(--ldtwp-body-size) !important;
 	line-height: 1.65 !important;
 	color: var(--ldtwp-card-muted) !important;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	flex: 1 1 auto;
 }
 
 .ldtwp-wrapper .ldtwp-body p {
-	margin: 0 0 0.75rem;
+	margin: 0 0 0.5rem;
 	color: inherit;
 	font-size: inherit;
 }
@@ -551,7 +526,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	margin-top: 1.15rem;
+	margin-top: auto;
 	padding-top: 0.9rem;
 	border-top: 1px solid var(--ldtwp-border);
 }
@@ -592,7 +567,7 @@
 .ldtwp-media img {
 	display: block;
 	width: 100%;
-	max-height: 320px;
+	height: 180px;
 	object-fit: cover;
 }
 
@@ -850,6 +825,7 @@
 
 .ldtwp-layout-horizontal .ldtwp-items {
 	flex-direction: row;
+	align-items: stretch;
 	gap: 1.5rem;
 	position: relative;
 }
@@ -860,16 +836,29 @@
 	top: 20px;
 	left: 0;
 	right: 0;
-	height: 4px;
+	height: 6px;
 	background: var(--ldtwp-line);
-	border-radius: 4px;
+	border-radius: 999px;
 }
 
 .ldtwp-layout-horizontal .ldtwp-item {
-	flex: 0 0 min(360px, 84vw);
+	display: flex;
+	flex: 0 0 calc((100% - (var(--ldtwp-h-cols, 3) - 1) * 1.5rem) / var(--ldtwp-h-cols, 3));
 	scroll-snap-align: start;
 	padding-left: 0;
 	padding-top: 62px;
+}
+
+@media (max-width: 960px) {
+	.ldtwp-layout-horizontal .ldtwp-item {
+		flex: 0 0 calc((100% - 1.5rem) / 2);
+	}
+}
+
+@media (max-width: 640px) {
+	.ldtwp-layout-horizontal .ldtwp-item {
+		flex: 0 0 88%;
+	}
 }
 
 .ldtwp-layout-horizontal .ldtwp-node {

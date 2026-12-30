@@ -93,6 +93,12 @@ final class WPBakeryElement {
 						'value'      => '10',
 					],
 					[
+						'type'       => 'textfield',
+						'heading'    => __( 'Tarjetas visibles en Horizontal (1–6)', 'linea-de-tiempo-wp' ),
+						'param_name' => 'horizontal_visible',
+						'value'      => '3',
+					],
+					[
 						'type'       => 'dropdown',
 						'heading'    => __( 'Modo Oscuro', 'linea-de-tiempo-wp' ),
 						'param_name' => 'dark_mode',

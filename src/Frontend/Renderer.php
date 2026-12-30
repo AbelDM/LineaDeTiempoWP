@@ -381,24 +381,18 @@ final class Renderer {
 			$search_str = strtolower( wp_strip_all_tags( $item['title'] . ' ' . $item['date_label'] . ' ' . $item['badge_text'] . ' ' . $item['excerpt'] ) );
 			$accent_val = '' !== $item['badge_color'] ? (string) $item['badge_color'] : (string) $item['accent_color'];
 
-			// Paleta adaptativa para que el fondo de la tarjeta sea el color del badge y el texto siempre sea legible.
-			$item_vars       = '';
-			$card_tone_class = '';
+			// Tarjeta blanca limpia; marcador de línea y etiqueta del badge usan el color del Badge con contraste WCAG.
+			$item_vars = '';
 			if ( '' !== $accent_val ) {
-				$palette = Options::get_adaptive_palette( $accent_val );
-				$node_fg = $palette['text'];
+				$palette    = Options::get_adaptive_palette( $accent_val );
 				$item_vars .= '--ldtwp-item-accent:' . $accent_val . ';';
-				$item_vars .= '--ldtwp-node-fg:' . $node_fg . ';';
+				$item_vars .= '--ldtwp-node-fg:' . $palette['text'] . ';';
 			}
 
+			$badge_style = '';
 			if ( '' !== $item['badge_color'] ) {
-				$palette         = Options::get_adaptive_palette( (string) $item['badge_color'] );
-				$card_tone_class = ' ldtwp-card-tinted';
-				$item_vars      .= '--ldtwp-item-card-bg:' . $item['badge_color'] . ';';
-				$item_vars      .= '--ldtwp-item-card-text:' . $palette['text'] . ';';
-				$item_vars      .= '--ldtwp-item-card-muted:' . $palette['muted'] . ';';
-				$item_vars      .= '--ldtwp-item-chip-bg:' . $palette['chip_bg'] . ';';
-				$item_vars      .= '--ldtwp-item-border:' . $palette['border'] . ';';
+				$badge_palette = Options::get_adaptive_palette( (string) $item['badge_color'] );
+				$badge_style   = 'background:' . $item['badge_color'] . ';color:' . $badge_palette['text'] . ';';
 			}
 
 			$modal_payload = wp_json_encode(
@@ -433,7 +427,7 @@ final class Renderer {
 				</div>
 
 				<div
-					class="ldtwp-card<?php echo esc_attr( $card_tone_class ); ?><?php echo 'modal' === $item['action_mode'] ? ' ldtwp-card-clickable ldtwp-open-modal' : ''; ?>"
+					class="ldtwp-card<?php echo 'modal' === $item['action_mode'] ? ' ldtwp-card-clickable ldtwp-open-modal' : ''; ?>"
 					<?php if ( 'modal' === $item['action_mode'] ) : ?>
 						role="button"
 						tabindex="0"
@@ -447,7 +441,7 @@ final class Renderer {
 								<?php echo esc_html( $item['date_label'] ); ?>
 							</time>
 							<?php if ( '' !== $item['badge_text'] ) : ?>
-								<span class="ldtwp-badge"><?php echo esc_html( $item['badge_text'] ); ?></span>
+								<span class="ldtwp-badge" <?php echo '' !== $badge_style ? 'style="' . esc_attr( $badge_style ) . '"' : ''; ?>><?php echo esc_html( $item['badge_text'] ); ?></span>
 							<?php endif; ?>
 						</div>
 						<?php if ( '' !== $item['step_sublabel'] ) : ?>
@@ -650,6 +644,7 @@ final class Renderer {
 			'--ldtwp-date-size'     => absint( $opts['date_size'] ) . 'px',
 			'--ldtwp-spacing'       => absint( $opts['item_spacing'] ) . 'px',
 			'--ldtwp-max-width'     => absint( $opts['container_max_width'] ) . 'px',
+			'--ldtwp-h-cols'        => (string) max( 1, min( 6, absint( $config['horizontal_visible'] ?? $opts['horizontal_visible'] ?? 3 ) ) ),
 		];
 
 		$chunks = [];

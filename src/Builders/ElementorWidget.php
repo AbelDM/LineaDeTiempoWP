@@ -131,6 +131,17 @@ final class ElementorWidget {
 				);
 
 				$this->add_control(
+					'horizontal_visible',
+					[
+						'label'   => __( 'Tarjetas visibles en Horizontal (1–6)', 'linea-de-tiempo-wp' ),
+						'type'    => \Elementor\Controls_Manager::NUMBER,
+						'default' => 3,
+						'min'     => 1,
+						'max'     => 6,
+					]
+				);
+
+				$this->add_control(
 					'dark_mode',
 					[
 						'label'   => __( 'Modo Oscuro', 'linea-de-tiempo-wp' ),
@@ -175,7 +186,8 @@ final class ElementorWidget {
 						'layout'         => (string) ( $settings['layout'] ?? 'vertical-both' ),
 						'skin'           => (string) ( $settings['skin'] ?? 'modern' ),
 						'order'          => (string) ( $settings['order'] ?? 'DESC' ),
-						'per_page'       => absint( $settings['per_page'] ?? 10 ),
+						'per_page'           => absint( $settings['per_page'] ?? 10 ),
+						'horizontal_visible' => absint( $settings['horizontal_visible'] ?? 3 ),
 						'dark_mode'      => (string) ( $settings['dark_mode'] ?? 'auto' ),
 						'live_search'    => '1' === (string) ( $settings['live_search'] ?? '0' ) ? '1' : '0',
 						'year_navigator' => '1' === (string) ( $settings['year_navigator'] ?? '0' ) ? '1' : '0',
