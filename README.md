@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.5.0`
+- **Versión actual:** `1.6.0`
 
 ---
 
@@ -113,6 +113,12 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.6.0 — Ancho Completo, Agrupación Creativa por Año, Línea Horizontal Continua y Flechas Configurables
+- **Ancho completo del sitio / pantalla (Full Width):** la línea de tiempo se expande al 100% del ancho de pantalla (opción activable/desactivable en *Ajustes → Tipografía y Espaciado*).
+- **Agrupación creativa por año en Horizontal:** cuando un año tiene 2 o más hitos, no repite el año; muestra un único marcador con contador (`2024 • 3`) y un selector interactivo de sub-hitos dentro del mismo bloque de año.
+- **Línea horizontal continua en todos los hitos:** corregido el eje horizontal para que recorra de principio a fin todos los hitos del carrusel al desplazarse.
+- **Colores de flechas configurables:** color de fondo, color de ícono y sus estados hover para las flechas Previo/Siguiente en *Ajustes → Diseño, Skins y Dark Mode*.
 
 ### 1.5.0 — Flechas Más Grandes, Fila de Solo Años y Popup Individual de Video
 - **Flechas de navegación más grandes y visibles:** botones anterior/siguiente ampliados a `54px` en escritorio (`46px` en móvil) con alto contraste y flechas SVG nítidas.

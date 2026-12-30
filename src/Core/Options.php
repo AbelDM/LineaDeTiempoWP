@@ -147,6 +147,12 @@ final class Options {
 			'btn_font_size'        => 14,
 			'btn_font_weight'      => 700,
 
+			// Flechas de navegación (Previo / Siguiente).
+			'nav_arrow_bg'         => '#4f46e5',
+			'nav_arrow_icon'       => '#ffffff',
+			'nav_arrow_hover_bg'   => '#3730a3',
+			'nav_arrow_hover_icon' => '#ffffff',
+
 			// Badges configurables (4 por defecto + personalizables).
 			'show_badges_bar'      => true,
 			'badges'               => self::get_default_badges(),
@@ -157,6 +163,7 @@ final class Options {
 			'body_size'            => 15,
 			'date_size'            => 13,
 			'item_spacing'         => 32,
+			'full_width'           => true,
 			'container_max_width'  => 1360,
 
 			// Funcionalidades superiores y Avanzado.
@@ -372,6 +379,12 @@ final class Options {
 		$btn_weight              = absint( $input['btn_font_weight'] ?? $defaults['btn_font_weight'] );
 		$clean['btn_font_weight'] = in_array( $btn_weight, [ 400, 500, 600, 700, 800, 900 ], true ) ? $btn_weight : 700;
 
+		// Flechas de navegación (Previo / Siguiente).
+		$clean['nav_arrow_bg']         = self::sanitize_color( $input['nav_arrow_bg'] ?? $defaults['nav_arrow_bg'], $defaults['nav_arrow_bg'] );
+		$clean['nav_arrow_icon']       = self::sanitize_color( $input['nav_arrow_icon'] ?? $defaults['nav_arrow_icon'], $defaults['nav_arrow_icon'] );
+		$clean['nav_arrow_hover_bg']   = self::sanitize_color( $input['nav_arrow_hover_bg'] ?? $defaults['nav_arrow_hover_bg'], $defaults['nav_arrow_hover_bg'] );
+		$clean['nav_arrow_hover_icon'] = self::sanitize_color( $input['nav_arrow_hover_icon'] ?? $defaults['nav_arrow_hover_icon'], $defaults['nav_arrow_hover_icon'] );
+
 		// Badges configurables.
 		$clean['show_badges_bar'] = array_key_exists( 'show_badges_bar', $input ) ? ! empty( $input['show_badges_bar'] ) : true;
 		$clean_badges             = [];
@@ -407,6 +420,7 @@ final class Options {
 		$clean['body_size']           = max( 12, min( 24, absint( $input['body_size'] ?? $defaults['body_size'] ) ) );
 		$clean['date_size']           = max( 10, min( 20, absint( $input['date_size'] ?? $defaults['date_size'] ) ) );
 		$clean['item_spacing']        = max( 12, min( 96, absint( $input['item_spacing'] ?? $defaults['item_spacing'] ) ) );
+		$clean['full_width']          = array_key_exists( 'full_width', $input ) ? ! empty( $input['full_width'] ) : false;
 		$clean['container_max_width'] = max( 600, min( 2400, absint( $input['container_max_width'] ?? $defaults['container_max_width'] ) ) );
 
 		// Funciones avanzadas y SEO.

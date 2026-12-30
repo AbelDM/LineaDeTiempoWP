@@ -83,6 +83,9 @@ final class Renderer {
 			'ldtwp-theme-' . $config['dark_mode'],
 			'ldtwp-anim-' . $config['animation'],
 		];
+		if ( ! empty( $opts['full_width'] ) ) {
+			$classes[] = 'ldtwp-full-width';
+		}
 		if ( 'horizontal' === $config['layout'] && 1 === (int) $config['horizontal_visible'] ) {
 			$classes[] = 'ldtwp-h-single';
 		}
@@ -262,7 +265,8 @@ final class Renderer {
 	}
 
 	/**
-	 * Renderiza el layout horizontal con Scroll Snap, flechas y paginación táctil/teclado.
+	 * Renderiza el layout horizontal con Scroll Snap, flechas configurables y agrupación creativa por año
+	 * (cuando un año tiene 2 o más hitos, no repite el año y ofrece un selector interactivo dentro del mismo bloque de año).
 	 *
 	 * @param string                           $uid    ID único.
 	 * @param array<int, array<string, mixed>> $items  Historias.
@@ -270,34 +274,134 @@ final class Renderer {
 	 * @return void
 	 */
 	private static function render_horizontal_layout( string $uid, array $items, array $config ): void {
+		// Agrupar historias por año/etapa sin repetir el año.
+		$year_clusters = [];
+		foreach ( $items as $item ) {
+			$label = (string) $item['group_label'];
+			$slug  = sanitize_title( $label );
+			if ( ! isset( $year_clusters[ $slug ] ) ) {
+				$year_clusters[ $slug ] = [
+					'slug'  => $slug,
+					'label' => $label,
+					'items' => [],
+				];
+			}
+			$year_clusters[ $slug ]['items'][] = $item;
+		}
+		$clusters = array_values( $year_clusters );
 		?>
 		<div class="ldtwp-horizontal-shell">
 			<div class="ldtwp-horizontal-controls">
-				<button type="button" class="ldtwp-h-nav ldtwp-h-prev" aria-label="<?php esc_attr_e( 'Historia anterior', 'linea-de-tiempo-wp' ); ?>">
+				<button type="button" class="ldtwp-h-nav ldtwp-h-prev" aria-label="<?php esc_attr_e( 'Año anterior', 'linea-de-tiempo-wp' ); ?>">
 					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
 				</button>
 				<div class="ldtwp-h-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navegación por años', 'linea-de-tiempo-wp' ); ?>">
-					<?php foreach ( $items as $idx => $item ) : ?>
+					<?php foreach ( $clusters as $idx => $cluster ) : ?>
+						<?php $count = count( $cluster['items'] ); ?>
 						<button
 							type="button"
 							class="ldtwp-h-dot <?php echo 0 === $idx ? 'is-active' : ''; ?>"
 							role="tab"
 							aria-selected="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
 							data-slide-index="<?php echo esc_attr( (string) $idx ); ?>"
-							title="<?php echo esc_attr( $item['group_label'] . ' — ' . $item['title'] ); ?>"
+							title="<?php echo esc_attr( $cluster['label'] . ( $count > 1 ? ' (' . $count . ' hitos)' : '' ) ); ?>"
 						>
-							<span><?php echo esc_html( $item['group_label'] ); ?></span>
+							<span><?php echo esc_html( $cluster['label'] ); ?></span>
+							<?php if ( $count > 1 ) : ?>
+								<em class="ldtwp-h-dot-count"><?php echo esc_html( (string) $count ); ?></em>
+							<?php endif; ?>
 						</button>
 					<?php endforeach; ?>
 				</div>
-				<button type="button" class="ldtwp-h-nav ldtwp-h-next" aria-label="<?php esc_attr_e( 'Historia siguiente', 'linea-de-tiempo-wp' ); ?>">
+				<button type="button" class="ldtwp-h-nav ldtwp-h-next" aria-label="<?php esc_attr_e( 'Año siguiente', 'linea-de-tiempo-wp' ); ?>">
 					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
 				</button>
 			</div>
 
 			<div class="ldtwp-horizontal-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Carrusel cronológico horizontal', 'linea-de-tiempo-wp' ); ?>">
 				<div class="ldtwp-items" role="list">
-					<?php echo self::render_items_html( $items, $config, 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php
+					foreach ( $clusters as $c_idx => $cluster ) {
+						$cluster_items = $cluster['items'];
+						$count         = count( $cluster_items );
+
+						if ( 1 === $count ) {
+							echo self::render_items_html( $cluster_items, $config, $c_idx ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							continue;
+						}
+
+						// Año con 2 o más hitos: un solo marcador de año y un mazo interactivo creativo con selector de hitos.
+						$first_item  = $cluster_items[0];
+						$accent_val  = '' !== $first_item['badge_color'] ? (string) $first_item['badge_color'] : (string) $first_item['accent_color'];
+						$cluster_var = '';
+						if ( '' !== $accent_val ) {
+							$palette      = Options::get_adaptive_palette( $accent_val );
+							$cluster_var .= '--ldtwp-item-accent:' . $accent_val . ';--ldtwp-node-fg:' . $palette['text'] . ';';
+						}
+
+						$all_badges = array_values( array_unique( array_filter( array_map( static fn( array $it ): string => (string) ( $it['badge_slug'] ?? '' ), $cluster_items ) ) ) );
+						$all_search = strtolower(
+							implode(
+								' ',
+								array_map(
+									static fn( array $it ): string => wp_strip_all_tags( $it['title'] . ' ' . $it['date_label'] . ' ' . $it['badge_text'] . ' ' . $it['excerpt'] ),
+									$cluster_items
+								)
+							)
+						);
+						?>
+						<article
+							class="ldtwp-item ldtwp-h-cluster"
+							role="listitem"
+							style="<?php echo esc_attr( $cluster_var ); ?>"
+							data-group="<?php echo esc_attr( $cluster['slug'] ); ?>"
+							data-year="<?php echo esc_attr( (string) $first_item['signed_year'] ); ?>"
+							data-badge="<?php echo esc_attr( implode( ',', $all_badges ) ); ?>"
+							data-search="<?php echo esc_attr( $all_search ); ?>"
+							data-ldtwp-cluster
+						>
+							<div class="ldtwp-node ldtwp-node-cluster" aria-hidden="true">
+								<span class="ldtwp-node-year"><?php echo esc_html( $cluster['label'] ); ?></span>
+								<span class="ldtwp-node-count"><?php echo esc_html( (string) $count ); ?></span>
+							</div>
+
+							<div class="ldtwp-cluster-deck">
+								<div class="ldtwp-cluster-bar" role="tablist" aria-label="<?php echo esc_attr( sprintf( __( 'Hitos de %s', 'linea-de-tiempo-wp' ), $cluster['label'] ) ); ?>">
+									<?php foreach ( $cluster_items as $sub_idx => $sub_item ) : ?>
+										<?php
+										$dot_color = '' !== $sub_item['badge_color'] ? (string) $sub_item['badge_color'] : ( '' !== $sub_item['accent_color'] ? (string) $sub_item['accent_color'] : '' );
+										$tab_label = sprintf( '%02d · %s', $sub_idx + 1, $sub_item['date_label'] );
+										?>
+										<button
+											type="button"
+											class="ldtwp-cluster-tab <?php echo 0 === $sub_idx ? 'is-active' : ''; ?>"
+											role="tab"
+											aria-selected="<?php echo 0 === $sub_idx ? 'true' : 'false'; ?>"
+											data-cluster-idx="<?php echo esc_attr( (string) $sub_idx ); ?>"
+											data-cluster-color="<?php echo esc_attr( $dot_color ); ?>"
+											data-sub-badge="<?php echo esc_attr( (string) ( $sub_item['badge_slug'] ?? '' ) ); ?>"
+											title="<?php echo esc_attr( $sub_item['title'] ); ?>"
+										>
+											<?php if ( '' !== $dot_color ) : ?>
+												<span class="ldtwp-cluster-dot" style="background:<?php echo esc_attr( $dot_color ); ?>;" aria-hidden="true"></span>
+											<?php endif; ?>
+											<span><?php echo esc_html( $tab_label ); ?></span>
+										</button>
+									<?php endforeach; ?>
+								</div>
+
+								<div class="ldtwp-cluster-panels">
+									<?php foreach ( $cluster_items as $sub_idx => $sub_item ) : ?>
+										<div class="ldtwp-cluster-panel <?php echo 0 === $sub_idx ? 'is-active' : ''; ?>" data-cluster-panel="<?php echo esc_attr( (string) $sub_idx ); ?>" <?php echo 0 === $sub_idx ? '' : 'hidden'; ?>>
+											<?php echo self::render_single_card_html( $sub_item, $config ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</article>
+						<?php
+					}
+					?>
 				</div>
 			</div>
 		</div>
@@ -433,53 +537,94 @@ final class Renderer {
 					<span class="ldtwp-node-year"><?php echo esc_html( (string) $item['group_label'] ); ?></span>
 				</div>
 
-				<div
-					class="ldtwp-card<?php echo 'modal' === $item['action_mode'] ? ' ldtwp-card-clickable ldtwp-open-modal' : ''; ?>"
-					<?php if ( 'modal' === $item['action_mode'] ) : ?>
-						role="button"
-						tabindex="0"
-						data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>"
-						aria-label="<?php echo esc_attr( sprintf( __( 'Ver detalle de %s', 'linea-de-tiempo-wp' ), $item['title'] ) ); ?>"
-					<?php endif; ?>
-				>
-					<header class="ldtwp-card-header">
-						<div class="ldtwp-meta-row">
-							<time class="ldtwp-date" datetime="<?php echo esc_attr( $item['iso_date'] ); ?>">
-								<?php echo esc_html( $item['date_label'] ); ?>
-							</time>
-							<?php if ( '' !== $item['badge_text'] ) : ?>
-								<span class="ldtwp-badge" <?php echo '' !== $badge_style ? 'style="' . esc_attr( $badge_style ) . '"' : ''; ?>><?php echo esc_html( $item['badge_text'] ); ?></span>
-							<?php endif; ?>
-						</div>
-						<?php if ( '' !== $item['step_sublabel'] ) : ?>
-							<p class="ldtwp-sublabel"><?php echo esc_html( $item['step_sublabel'] ); ?></p>
-						<?php endif; ?>
-
-						<h3 class="ldtwp-title">
-							<?php echo esc_html( $item['title'] ); ?>
-						</h3>
-					</header>
-
-					<?php self::render_media( $item ); ?>
-
-					<?php if ( '' !== $item['excerpt'] ) : ?>
-						<div class="ldtwp-body">
-							<?php echo wp_kses_post( $item['excerpt'] ); ?>
-						</div>
-					<?php endif; ?>
-
-					<?php if ( 'modal' === $item['action_mode'] ) : ?>
-						<footer class="ldtwp-card-footer">
-							<span class="ldtwp-read-more">
-								<span><?php echo esc_html( $read_more_txt ); ?></span>
-								<span aria-hidden="true">&rarr;</span>
-							</span>
-						</footer>
-					<?php endif; ?>
-				</div>
+				<?php echo self::render_single_card_html( $item, $config ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</article>
 			<?php
 		}
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Renderiza el interior reutilizable de una tarjeta de hito.
+	 *
+	 * @param array<string, mixed> $item   Historia mapeada.
+	 * @param array<string, mixed> $config Configuración.
+	 * @return string
+	 */
+	private static function render_single_card_html( array $item, array $config ): string {
+		$read_more_txt = (string) Options::get( 'read_more_text', __( 'Leer hito', 'linea-de-tiempo-wp' ) );
+		$accent_val    = '' !== $item['badge_color'] ? (string) $item['badge_color'] : (string) $item['accent_color'];
+		$card_style    = '' !== $accent_val ? '--ldtwp-item-accent:' . $accent_val . ';' : '';
+
+		$badge_style = '';
+		if ( '' !== $item['badge_color'] ) {
+			$badge_palette = Options::get_adaptive_palette( (string) $item['badge_color'] );
+			$badge_style   = 'background:' . $item['badge_color'] . ';color:' . $badge_palette['text'] . ';';
+		}
+
+		$modal_payload = wp_json_encode(
+			[
+				'title'        => $item['title'],
+				'date'         => $item['date_label'],
+				'badge'        => $item['badge_text'],
+				'badge_color'  => $item['badge_color'],
+				'content'      => $item['full_content'],
+				'media_type'   => $item['media_type'],
+				'featured_url' => $item['featured_url'],
+				'gallery'      => $item['gallery'],
+				'video_url'    => $item['video_url'],
+				'video_poster' => $item['video_poster'],
+			]
+		);
+
+		ob_start();
+		?>
+		<div
+			class="ldtwp-card<?php echo 'modal' === $item['action_mode'] ? ' ldtwp-card-clickable ldtwp-open-modal' : ''; ?>"
+			style="<?php echo esc_attr( $card_style ); ?>"
+			<?php if ( 'modal' === $item['action_mode'] ) : ?>
+				role="button"
+				tabindex="0"
+				data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>"
+				aria-label="<?php echo esc_attr( sprintf( __( 'Ver detalle de %s', 'linea-de-tiempo-wp' ), $item['title'] ) ); ?>"
+			<?php endif; ?>
+		>
+			<header class="ldtwp-card-header">
+				<div class="ldtwp-meta-row">
+					<time class="ldtwp-date" datetime="<?php echo esc_attr( $item['iso_date'] ); ?>">
+						<?php echo esc_html( $item['date_label'] ); ?>
+					</time>
+					<?php if ( '' !== $item['badge_text'] ) : ?>
+						<span class="ldtwp-badge" <?php echo '' !== $badge_style ? 'style="' . esc_attr( $badge_style ) . '"' : ''; ?>><?php echo esc_html( $item['badge_text'] ); ?></span>
+					<?php endif; ?>
+				</div>
+				<?php if ( '' !== $item['step_sublabel'] ) : ?>
+					<p class="ldtwp-sublabel"><?php echo esc_html( $item['step_sublabel'] ); ?></p>
+				<?php endif; ?>
+
+				<h3 class="ldtwp-title">
+					<?php echo esc_html( $item['title'] ); ?>
+				</h3>
+			</header>
+
+			<?php self::render_media( $item ); ?>
+
+			<?php if ( '' !== $item['excerpt'] ) : ?>
+				<div class="ldtwp-body">
+					<?php echo wp_kses_post( $item['excerpt'] ); ?>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( 'modal' === $item['action_mode'] ) : ?>
+				<footer class="ldtwp-card-footer">
+					<span class="ldtwp-read-more">
+						<span><?php echo esc_html( $read_more_txt ); ?></span>
+						<span aria-hidden="true">&rarr;</span>
+					</span>
+				</footer>
+			<?php endif; ?>
+		</div>
+		<?php
 		return (string) ob_get_clean();
 	}
 
@@ -665,6 +810,10 @@ final class Renderer {
 			'--ldtwp-btn-hover-text' => (string) ( $opts['btn_hover_text'] ?? '#ffffff' ),
 			'--ldtwp-btn-size'       => absint( $opts['btn_font_size'] ?? 14 ) . 'px',
 			'--ldtwp-btn-weight'     => (string) absint( $opts['btn_font_weight'] ?? 700 ),
+			'--ldtwp-nav-bg'         => (string) ( $opts['nav_arrow_bg'] ?? '#4f46e5' ),
+			'--ldtwp-nav-icon'       => (string) ( $opts['nav_arrow_icon'] ?? '#ffffff' ),
+			'--ldtwp-nav-hover-bg'   => (string) ( $opts['nav_arrow_hover_bg'] ?? '#3730a3' ),
+			'--ldtwp-nav-hover-icon' => (string) ( $opts['nav_arrow_hover_icon'] ?? '#ffffff' ),
 		];
 
 		$chunks = [];

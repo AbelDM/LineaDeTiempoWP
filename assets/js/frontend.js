@@ -236,16 +236,22 @@
 			let visibleCount = 0;
 			items.forEach((item) => {
 				const itemSearch = (item.getAttribute('data-search') || '').toLowerCase();
-				const itemBadge = (item.getAttribute('data-badge') || '').toLowerCase();
+				const itemBadges = (item.getAttribute('data-badge') || '').toLowerCase().split(',').filter(Boolean);
 
 				const matchText = !term || itemSearch.includes(term);
-				const matchBadge = activeBadge === 'all' || itemBadge === activeBadge;
+				const matchBadge = activeBadge === 'all' || itemBadges.includes(activeBadge);
 
 				const visible = matchText && matchBadge;
 				item.classList.toggle('is-filtered-out', !visible);
 				if (visible) {
 					item.classList.add('is-visible');
 					visibleCount++;
+
+					// Si es un año agrupado con múltiples hitos, activar el primer sub-hito que coincida con el badge.
+					if (activeBadge !== 'all' && item.hasAttribute('data-ldtwp-cluster')) {
+						const matchTab = item.querySelector(`.ldtwp-cluster-tab[data-sub-badge="${CSS.escape(activeBadge)}"]`);
+						if (matchTab) matchTab.click();
+					}
 				}
 			});
 
@@ -310,6 +316,32 @@
 					e.preventDefault();
 					scrollByCard(-1);
 				}
+			});
+
+			// Selector interactivo para años con 2 o más hitos agrupados en Horizontal.
+			wrapper.querySelectorAll('[data-ldtwp-cluster]').forEach((cluster) => {
+				const cTabs = Array.from(cluster.querySelectorAll('.ldtwp-cluster-tab'));
+				const cPanels = Array.from(cluster.querySelectorAll('.ldtwp-cluster-panel'));
+				cTabs.forEach((tab) => {
+					tab.addEventListener('click', (e) => {
+						e.stopPropagation();
+						const idx = tab.getAttribute('data-cluster-idx');
+						const col = tab.getAttribute('data-cluster-color') || '';
+						cTabs.forEach((t) => {
+							const active = t === tab;
+							t.classList.toggle('is-active', active);
+							t.setAttribute('aria-selected', String(active));
+						});
+						cPanels.forEach((p) => {
+							const match = p.getAttribute('data-cluster-panel') === idx;
+							p.classList.toggle('is-active', match);
+							p.hidden = !match;
+						});
+						if (col) {
+							cluster.style.setProperty('--ldtwp-item-accent', col);
+						}
+					});
+				});
 			});
 		}
 

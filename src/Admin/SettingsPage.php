@@ -356,6 +356,31 @@ final class SettingsPage {
 							</div>
 						</div>
 
+						<!-- Personalización de Flechas (Previo / Siguiente) -->
+						<div class="ldtwp-card-box">
+							<h2><?php esc_html_e( 'Flechas de Navegación (Previo / Siguiente)', 'linea-de-tiempo-wp' ); ?></h2>
+							<div class="ldtwp-field-grid">
+								<?php
+								$arrow_colors = [
+									'nav_arrow_bg'         => __( 'Color de fondo de las flechas', 'linea-de-tiempo-wp' ),
+									'nav_arrow_icon'       => __( 'Color del ícono de las flechas', 'linea-de-tiempo-wp' ),
+									'nav_arrow_hover_bg'   => __( 'Color de fondo (Hover)', 'linea-de-tiempo-wp' ),
+									'nav_arrow_hover_icon' => __( 'Color del ícono (Hover)', 'linea-de-tiempo-wp' ),
+								];
+								foreach ( $arrow_colors as $akey => $alabel ) :
+									$ahex = str_starts_with( (string) $opts[ $akey ], '#' ) ? (string) $opts[ $akey ] : '#4f46e5';
+									?>
+									<div class="ldtwp-field">
+										<label for="ldtwp_<?php echo esc_attr( $akey ); ?>"><strong><?php echo esc_html( $alabel ); ?></strong></label>
+										<div class="ldtwp-color-row">
+											<input type="color" value="<?php echo esc_attr( $ahex ); ?>" data-sync-input="#ldtwp_<?php echo esc_attr( $akey ); ?>" />
+											<input type="text" id="ldtwp_<?php echo esc_attr( $akey ); ?>" name="ldtwp[<?php echo esc_attr( $akey ); ?>]" value="<?php echo esc_attr( (string) $opts[ $akey ] ); ?>" class="ldtwp-input" />
+										</div>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						</div>
+
 						<!-- Gestor de Badges (Etiquetas Destacadas) -->
 						<div class="ldtwp-card-box">
 							<div class="ldtwp-badges-head">
@@ -444,9 +469,13 @@ final class SettingsPage {
 								</div>
 
 								<div class="ldtwp-field">
-									<label for="ldtwp_container_max_width"><strong><?php esc_html_e( 'Ancho máximo del contenedor (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
+									<label for="ldtwp_container_max_width"><strong><?php esc_html_e( 'Ancho máximo cuando Ancho Completo está desactivado (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
 									<input type="number" id="ldtwp_container_max_width" name="ldtwp[container_max_width]" value="<?php echo esc_attr( (string) $opts['container_max_width'] ); ?>" min="600" max="2400" class="ldtwp-input" />
 								</div>
+							</div>
+
+							<div class="ldtwp-toggles-grid">
+								<?php self::render_toggle( 'full_width', __( 'Ancho completo de pantalla / sitio (100% Full Width)', 'linea-de-tiempo-wp' ), (bool) $opts['full_width'] ); ?>
 							</div>
 						</div>
 					</div>
