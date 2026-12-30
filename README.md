@@ -1,2 +1,136 @@
 # LineaDeTiempoWP
-LineaDeTiempoWP es un plugin para crear líneas de tiempo personalizables en wordpress
+
+Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado con **PHP 8.0+ (OOP / PSR-4)**, **JavaScript ES6+ Vanilla (Zero-jQuery)** y **CSS3 moderno** (`CSS Grid`, `Flexbox`, `CSS Scroll Snap` y variables `--ldtwp-*`).
+
+- **Autor:** Abel Daza
+- **Repositorio oficial:** [github.com/AbelDM/LineaDeTiempoWP](https://github.com/AbelDM/LineaDeTiempoWP)
+- **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
+- **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
+- **Slug / Text Domain:** `linea-de-tiempo-wp`
+- **Versión actual:** `1.0.0`
+
+---
+
+## Características Principales
+
+### Arquitectura, Seguridad y Rendimiento
+- Autoloader PSR-4 limpio bajo el namespace `LineaDeTiempoWP\`.
+- **Zero-jQuery** en frontend y carga estrictamente condicional de CSS/JS únicamente en páginas donde se renderiza una línea de tiempo.
+- **Hardening OWASP:** bloqueo de acceso directo (`ABSPATH`), verificación de nonces y capabilities en cada guardado/AJAX/importación, sanitización por listas blancas, escapado estricto y consultas preparadas (`$wpdb->prepare()`).
+- **Zero telemetría y zero seed automático:** al activar el plugin no se crean historias ni configuraciones invasivas; incluye botón opcional **«Cargar datos de ejemplo»** en Ajustes.
+- **Accesibilidad WCAG 2.1 AA:** navegación por teclado en carruseles, pestañas y modales, roles ARIA y respeto estricto a `prefers-reduced-motion`.
+
+### Cronología Avanzada y Multimedia
+- **Fechas históricas nativas:** soporta fechas anteriores a 1970 y eras **A.C. / D.C.** sin depender de *timestamps* Unix.
+- **Modo Paso / Etapa:** textos personalizados como *"Paso 1"*, *"Fase Inicial"* o *"Q1 2026"*.
+- **Ordenamiento flexible:** por fecha histórica, orden manual (con **Drag & Drop** en la tabla del admin), fecha de publicación o título.
+- **Multimedia ligera:** imagen destacada, galería/slideshow de múltiples imágenes y video embebido (**YouTube / Vimeo / MP4**) con **Lazy Facade**.
+- **Fuente de datos universal:** usa el CPT propio `ldtwp_story` o cualquier tipo de contenido existente (`post`, `page` o CPTs personalizados).
+- Respeta historias protegidas con contraseña (`post_password_required()`).
+
+### 6 Layouts Responsivos y 6+ Skins
+1. Vertical a dos lados alternado (`vertical-both`)
+2. Vertical a un solo lado izquierda/derecha (`vertical-left` / `vertical-right`)
+3. Vertical compacto estilo masonry (`vertical-compact`)
+4. Horizontal táctil con Scroll Snap y teclado (`horizontal`)
+5. Paso a paso / Roadmap (`roadmap`)
+6. Tarjetas cronológicas con pestañas por año/etapa (`tabs`)
+
+**Skins:** `modern`, `minimal`, `classic`, `flat`, `elegant`, `glass` + **Modo Oscuro automático** (`prefers-color-scheme`) e interruptor manual para el visitante.
+
+### Funciones Superiores
+- **Scroll Progress Line:** barra central animada que se rellena dinámicamente al hacer scroll.
+- **Year Navigator:** navegador pegajoso para saltar instantáneamente a cualquier año o etapa.
+- **Live Search + Filtros combinados:** búsqueda instantánea por texto, categoría y rango de años sin recargar.
+- **Paginación clásica o AJAX «Cargar más»** con Skeleton Loader animado.
+- **Modal accesible** para leer historias completas, galerías y videos sin abandonar la página.
+- **SEO JSON-LD automático:** Schema.org `ItemList` o `Event`.
+
+---
+
+## Instalación
+
+1. Descarga el archivo `linea-de-tiempo-wp.zip` desde la sección de [Releases en GitHub](https://github.com/AbelDM/LineaDeTiempoWP/releases/latest).
+2. Sube el `.zip` desde **WordPress → Plugins → Añadir nuevo → Subir plugin**.
+3. Activa **LineaDeTiempoWP**.
+4. Crea historias en **LineaDeTiempoWP → Añadir nueva** (o pulsa **Cargar datos de ejemplo** en *Ajustes*).
+5. Inserta tu línea de tiempo usando:
+   - El **bloque nativo de Gutenberg** (`LineaDeTiempoWP`)
+   - El **widget de Elementor** o el **elemento de WPBakery**
+   - El **Generador Visual de Shortcodes** (`LineaDeTiempoWP → Generador Visual`)
+
+---
+
+## Uso del Shortcode `[linea_tiempo]`
+
+Ejemplo básico:
+```text
+[linea_tiempo]
+```
+
+Ejemplo avanzado con parámetros:
+```text
+[linea_tiempo timeline="historia-demo" layout="vertical-both" skin="modern" orderby="date_meta" order="ASC" per_page="10" dark_mode="auto" scroll_progress="1" year_navigator="1" live_search="1" category_filters="1" modal="1"]
+```
+
+### Parámetros disponibles
+| Parámetro | Valores aceptados | Descripción |
+| :--- | :--- | :--- |
+| `source` | `ldtwp_story`, `post`, cualquier CPT público | Fuente de datos |
+| `timeline` | Slugs separados por coma | Filtra por taxonomía `ldtwp_timeline` |
+| `taxonomy` / `terms` | Nombre de taxonomía y slugs | Filtro de taxonomía para otros CPTs |
+| `layout` | `vertical-both`, `vertical-left`, `vertical-right`, `vertical-compact`, `horizontal`, `roadmap`, `tabs` | Diseño de la línea de tiempo |
+| `skin` | `modern`, `minimal`, `classic`, `flat`, `elegant`, `glass` | Estilo visual |
+| `orderby` | `date_meta`, `manual`, `post_date`, `title` | Criterio de ordenación |
+| `order` | `DESC`, `ASC` | Dirección del orden |
+| `per_page` | `1` – `200` | Historias por página |
+| `pagination` | `load_more`, `classic`, `none` | Tipo de paginación |
+| `dark_mode` | `auto`, `light`, `dark` | Esquema de color |
+| `animation` | `fade-up`, `fade`, `slide`, `zoom`, `none` | Animación `IntersectionObserver` |
+| `scroll_progress` | `1` / `0` | Barra de progreso en scroll |
+| `year_navigator` | `1` / `0` | Navegador rápido por años |
+| `live_search` | `1` / `0` | Buscador instantáneo |
+| `category_filters` | `1` / `0` | Pastillas de categorías |
+| `modal` | `1` / `0` | Abrir historias en modal accesible |
+| `schema` | `1` / `0` | Inyectar Schema.org JSON-LD |
+
+---
+
+## Actualizaciones Automáticas (wp-plugins-updates y GitHub Releases)
+
+El plugin integra un sistema nativo conectado al repositorio central de actualizaciones **AbelDM/wp-plugins-updates** (`https://raw.githubusercontent.com/AbelDM/wp-plugins-updates/main/linea-de-tiempo-wp/info.json`) y, como respaldo, a **GitHub Releases** de `AbelDM/LineaDeTiempoWP`, con caché de 12 horas mediante `transients`.
+
+1. Las actualizaciones aparecen automáticamente en el panel nativo de **WordPress → Plugins** cuando se publica una nueva versión en `wp-plugins-updates` o en Releases.
+2. Si deseas apuntar a otro repositorio personalizado, puedes sobrescribirlo en `wp-config.php`:
+   ```php
+   define( 'LDTWP_GITHUB_REPO', 'AbelDM/LineaDeTiempoWP' );
+   define( 'LDTWP_UPDATE_JSON_URL', 'https://raw.githubusercontent.com/AbelDM/wp-plugins-updates/main/linea-de-tiempo-wp/info.json' );
+   ```
+   O editar el repositorio desde **LineaDeTiempoWP → Ajustes → Actualizaciones y Soporte**.
+3. Usa el botón **«Buscar actualizaciones ahora»** en Ajustes o en la tabla de Plugins (`plugins.php`) para forzar la comprobación inmediata.
+
+---
+
+## Historial de Cambios (Changelog)
+
+### 1.0.0 — Lanzamiento Inicial
+- Arquitectura OOP PSR-4 (`LineaDeTiempoWP\`) con hardening OWASP y 100% Zero-jQuery en frontend.
+- CPT `ldtwp_story`, taxonomía `ldtwp_timeline`, ordenación Drag & Drop y soporte para fechas históricas anteriores a 1970 y eras A.C./D.C.
+- 6 layouts responsivos, 6+ skins, Modo Oscuro automático/manual, Scroll Progress Line, Year Navigator, Live Search + filtros combinados, AJAX Load More con Skeleton Loader, modal accesible y Schema.org JSON-LD.
+- Bloque nativo de Gutenberg, Elementor Widget, WPBakery Element, Generador Visual de Shortcodes e Importar/Exportar CSV/JSON.
+- Actualizaciones automáticas configuradas con `AbelDM/wp-plugins-updates` y GitHub Releases.
+
+---
+
+## Importación Masiva por CSV
+
+Desde **Ajustes → Importar / Exportar** puedes descargar una plantilla real exportando tus historias o subir un archivo `.csv` (máx. 5 MB) con las columnas:
+
+`title,content,excerpt,status,timelines,date_mode,era,year,month,day,custom_date_text,step_label,step_sublabel,manual_order,accent_color,badge_text,icon,custom_link,video_url`
+
+---
+
+## Soporte
+
+Para soporte técnico, mejoras o desarrollo a medida:
+- **WhatsApp:** [+51 994447715](https://wa.me/51994447715)

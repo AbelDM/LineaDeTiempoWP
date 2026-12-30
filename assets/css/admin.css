@@ -1,0 +1,617 @@
+/* ==========================================================================
+   LineaDeTiempoWP — Modern SaaS Admin UI & Metabox Styles
+   ========================================================================== */
+
+.ldtwp-admin-wrap {
+	max-width: 1320px;
+	margin: 20px 20px 40px 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #0f172a;
+}
+
+/* SaaS Header */
+.ldtwp-saas-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.35rem 1.6rem;
+	margin-bottom: 1.5rem;
+	background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0e7490 100%);
+	color: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 18px 36px -16px rgba(15, 23, 42, 0.45);
+}
+
+.ldtwp-saas-brand {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.ldtwp-saas-brand h1 {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: 800;
+	color: #ffffff;
+	line-height: 1.2;
+}
+
+.ldtwp-saas-brand p {
+	margin: 0.25rem 0 0;
+	font-size: 0.88rem;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.ldtwp-saas-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.ldtwp-version-badge {
+	padding: 0.3rem 0.7rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.ldtwp-status-pill {
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.ldtwp-status-pill.is-ok {
+	background: rgba(16, 185, 129, 0.22);
+	color: #6ee7b7;
+}
+
+.ldtwp-status-pill.is-update {
+	background: #f59e0b;
+	color: #0f172a;
+}
+
+/* Buttons */
+.ldtwp-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0.58rem 1.15rem;
+	border-radius: 10px;
+	border: none;
+	font-size: 0.88rem;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ldtwp-btn:hover {
+	transform: translateY(-1px);
+}
+
+.ldtwp-btn-primary {
+	background: linear-gradient(135deg, #4f46e5, #06b6d4);
+	color: #ffffff;
+	box-shadow: 0 8px 20px -10px rgba(79, 70, 229, 0.7);
+}
+
+.ldtwp-btn-primary:hover {
+	color: #ffffff;
+}
+
+.ldtwp-btn-secondary {
+	background: #f1f5f9;
+	color: #0f172a;
+	border: 1px solid #cbd5e1;
+}
+
+.ldtwp-btn-whatsapp {
+	background: #16a34a;
+	color: #ffffff;
+}
+
+.ldtwp-btn-whatsapp:hover {
+	color: #ffffff;
+	background: #15803d;
+}
+
+.ldtwp-btn-danger {
+	background: #ef4444;
+	color: #ffffff;
+}
+
+.ldtwp-btn-lg {
+	padding: 0.75rem 1.75rem;
+	font-size: 0.95rem;
+}
+
+/* Notices */
+.ldtwp-notice {
+	padding: 0.9rem 1.15rem;
+	border-radius: 12px;
+	margin-bottom: 1.25rem;
+	font-weight: 600;
+}
+
+.ldtwp-notice-success {
+	background: #ecfdf5;
+	color: #065f46;
+	border: 1px solid #a7f3d0;
+}
+
+.ldtwp-notice-error {
+	background: #fef2f2;
+	color: #991b1b;
+	border: 1px solid #fecaca;
+}
+
+/* SaaS Tabs */
+.ldtwp-saas-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	padding: 0.45rem;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	margin-bottom: 1.35rem;
+	box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.12);
+}
+
+.ldtwp-saas-tab {
+	padding: 0.62rem 1.05rem;
+	border: none;
+	border-radius: 10px;
+	background: transparent;
+	color: #475569;
+	font-size: 0.88rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.ldtwp-saas-tab:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+.ldtwp-saas-tab.is-active {
+	background: #4f46e5;
+	color: #ffffff;
+}
+
+.ldtwp-admin-panel {
+	display: none;
+}
+
+.ldtwp-admin-panel.is-active {
+	display: block;
+}
+
+/* Cards & Grids */
+.ldtwp-card-box {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	padding: 1.5rem;
+	margin-bottom: 1.25rem;
+	box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.14);
+}
+
+.ldtwp-card-box h2 {
+	margin: 0 0 1.15rem;
+	font-size: 1.1rem;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+.ldtwp-field-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.1rem;
+}
+
+.ldtwp-field-grid-4 {
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.ldtwp-field {
+	margin-bottom: 0.85rem;
+}
+
+.ldtwp-field label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-size: 0.86rem;
+	color: #1e293b;
+}
+
+.ldtwp-input,
+.ldtwp-select,
+.ldtwp-textarea {
+	width: 100%;
+	max-width: 100%;
+	padding: 0.55rem 0.8rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #f8fafc;
+	font-size: 0.9rem;
+	color: #0f172a;
+}
+
+.ldtwp-input:focus,
+.ldtwp-select:focus,
+.ldtwp-textarea:focus {
+	outline: none;
+	border-color: #4f46e5;
+	background: #ffffff;
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+
+.ldtwp-color-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.ldtwp-color-row input[type="color"] {
+	width: 44px;
+	height: 38px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 2px;
+	background: #ffffff;
+	cursor: pointer;
+}
+
+/* Modern Switches */
+.ldtwp-toggles-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.ldtwp-toggle-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 1rem;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	cursor: pointer;
+}
+
+.ldtwp-toggle-text {
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.ldtwp-switch {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	flex: 0 0 44px;
+}
+
+.ldtwp-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.ldtwp-switch-slider {
+	position: absolute;
+	inset: 0;
+	background: #cbd5e1;
+	border-radius: 999px;
+	transition: background 0.2s ease;
+}
+
+.ldtwp-switch-slider::before {
+	content: "";
+	position: absolute;
+	left: 3px;
+	top: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #ffffff;
+	transition: transform 0.2s ease;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ldtwp-switch input:checked + .ldtwp-switch-slider {
+	background: #4f46e5;
+}
+
+.ldtwp-switch input:checked + .ldtwp-switch-slider::before {
+	transform: translateX(20px);
+}
+
+.ldtwp-save-bar {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 1rem;
+}
+
+.ldtwp-sample-box {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
+	border-color: #c7d2fe;
+}
+
+.ldtwp-sample-box h3,
+.ldtwp-support-card h3 {
+	margin: 0 0 0.35rem;
+}
+
+.ldtwp-sample-box p,
+.ldtwp-support-card p {
+	margin: 0 0 0.85rem;
+	color: #475569;
+}
+
+.ldtwp-support-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.ldtwp-support-card {
+	padding: 1.25rem;
+	border-radius: 14px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+}
+
+.ldtwp-update-box {
+	padding: 1rem;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+}
+
+/* Generator Layout */
+.ldtwp-generator-layout {
+	display: grid;
+	grid-template-columns: 340px minmax(0, 1fr);
+	gap: 1.35rem;
+	align-items: start;
+}
+
+@media (max-width: 1024px) {
+	.ldtwp-generator-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ldtwp-gen-checks {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-top: 0.85rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid #e2e8f0;
+}
+
+.ldtwp-copy-row {
+	display: flex;
+	gap: 0.65rem;
+	margin-top: 0.4rem;
+}
+
+.ldtwp-code-input {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-weight: 600;
+	color: #4338ca;
+}
+
+.ldtwp-preview-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.ldtwp-preview-status {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: #4f46e5;
+}
+
+.ldtwp-preview-canvas {
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 1rem;
+	background: #f8fafc;
+	min-height: 240px;
+}
+
+/* Metabox Tabs & Components */
+.ldtwp-metabox-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	border-bottom: 1px solid #e2e8f0;
+	padding-bottom: 0.75rem;
+	margin-bottom: 1.15rem;
+}
+
+.ldtwp-metabox-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.5rem 0.9rem;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: #f1f5f9;
+	color: #334155;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ldtwp-metabox-tab.is-active {
+	background: #4f46e5;
+	color: #ffffff;
+}
+
+.ldtwp-metabox-panel {
+	display: none;
+}
+
+.ldtwp-metabox-panel.is-active {
+	display: block;
+}
+
+.ldtwp-icon-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+	gap: 0.55rem;
+}
+
+.ldtwp-icon-option {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.5rem 0.65rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #f8fafc;
+	cursor: pointer;
+	font-size: 0.8rem;
+}
+
+.ldtwp-icon-option input {
+	display: none;
+}
+
+.ldtwp-icon-option.is-selected {
+	border-color: #4f46e5;
+	background: #eef2ff;
+	color: #3730a3;
+	font-weight: 700;
+}
+
+.ldtwp-inline-upload {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.ldtwp-gallery-preview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0.65rem 0;
+}
+
+.ldtwp-gallery-item {
+	position: relative;
+	width: 72px;
+	height: 72px;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid #cbd5e1;
+}
+
+.ldtwp-gallery-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ldtwp-gallery-remove {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	border: none;
+	background: rgba(15, 23, 42, 0.8);
+	color: #ffffff;
+	cursor: pointer;
+	line-height: 1;
+}
+
+/* Admin List Table Enhancements */
+.ldtwp-drag-handle {
+	cursor: grab;
+	color: #64748b;
+}
+
+.ldtwp-admin-thumb {
+	width: 44px;
+	height: 44px;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.ldtwp-admin-thumb-empty {
+	color: #94a3b8;
+}
+
+.ldtwp-pill {
+	display: inline-block;
+	padding: 0.2rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+.ldtwp-pill-date {
+	background: #eef2ff;
+	color: #4338ca;
+}
+
+.ldtwp-pill-step {
+	background: #ecfeff;
+	color: #0e7490;
+}
+
+.ldtwp-pill-badge {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.ldtwp-color-dot {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	vertical-align: middle;
+	margin-right: 6px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.ldtwp-order-badge {
+	display: inline-flex;
+	min-width: 26px;
+	justify-content: center;
+	padding: 0.15rem 0.45rem;
+	border-radius: 6px;
+	background: #f1f5f9;
+	font-weight: 700;
+}
+
+tr.ldtwp-dragging {
+	opacity: 0.5;
+	background: #eef2ff !important;
+}
