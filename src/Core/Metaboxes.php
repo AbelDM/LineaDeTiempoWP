@@ -275,8 +275,19 @@ final class Metaboxes {
 						</div>
 					</div>
 					<div class="ldtwp-field">
-						<label for="ldtwp_badge_text"><strong><?php esc_html_e( 'Etiqueta destacada (Badge)', 'linea-de-tiempo-wp' ); ?></strong></label>
-						<input type="text" id="ldtwp_badge_text" name="ldtwp_badge_text" value="<?php echo esc_attr( $meta['badge_text'] ); ?>" class="ldtwp-input" placeholder="<?php esc_attr_e( 'Ej: Hito Clave, Lanzamiento, Premio', 'linea-de-tiempo-wp' ); ?>" />
+						<label for="ldtwp_badge_slug"><strong><?php esc_html_e( 'Etiqueta destacada (Badge)', 'linea-de-tiempo-wp' ); ?></strong></label>
+						<?php $configured_badges = Options::get( 'badges', Options::get_default_badges() ); ?>
+						<select id="ldtwp_badge_slug" name="ldtwp_badge_slug" class="ldtwp-select">
+							<option value=""><?php esc_html_e( '— Ningún badge predefinido —', 'linea-de-tiempo-wp' ); ?></option>
+							<?php if ( is_array( $configured_badges ) ) : ?>
+								<?php foreach ( $configured_badges as $b ) : ?>
+									<option value="<?php echo esc_attr( (string) $b['slug'] ); ?>" <?php selected( $meta['badge_slug'], (string) $b['slug'] ); ?>>
+										<?php echo esc_html( (string) $b['label'] ); ?>
+									</option>
+								<?php endforeach; ?>
+							<?php endif; ?>
+						</select>
+						<input type="text" id="ldtwp_badge_text" name="ldtwp_badge_text" value="<?php echo esc_attr( $meta['badge_text'] ); ?>" class="ldtwp-input" style="margin-top:0.45rem;" placeholder="<?php esc_attr_e( 'O escribe una etiqueta personalizada (opcional)', 'linea-de-tiempo-wp' ); ?>" />
 					</div>
 				</div>
 
@@ -385,6 +396,7 @@ final class Metaboxes {
 		$accent_raw   = isset( $_POST['ldtwp_accent_color'] ) ? sanitize_text_field( wp_unslash( $_POST['ldtwp_accent_color'] ) ) : '';
 		$accent_color = '' !== $accent_raw ? Options::sanitize_color( $accent_raw, '' ) : '';
 
+		$badge_slug = isset( $_POST['ldtwp_badge_slug'] ) ? sanitize_title( wp_unslash( $_POST['ldtwp_badge_slug'] ) ) : '';
 		$badge_text = isset( $_POST['ldtwp_badge_text'] ) ? sanitize_text_field( wp_unslash( $_POST['ldtwp_badge_text'] ) ) : '';
 
 		$icon = isset( $_POST['ldtwp_icon'] ) ? sanitize_key( wp_unslash( $_POST['ldtwp_icon'] ) ) : 'dot';
@@ -416,6 +428,7 @@ final class Metaboxes {
 		update_post_meta( $post_id, '_ldtwp_video_url', $video_url );
 		update_post_meta( $post_id, '_ldtwp_video_poster', $video_poster );
 		update_post_meta( $post_id, '_ldtwp_accent_color', $accent_color );
+		update_post_meta( $post_id, '_ldtwp_badge_slug', $badge_slug );
 		update_post_meta( $post_id, '_ldtwp_badge_text', $badge_text );
 		update_post_meta( $post_id, '_ldtwp_icon', $icon );
 		update_post_meta( $post_id, '_ldtwp_icon_image', $icon_image );
@@ -469,6 +482,7 @@ final class Metaboxes {
 			'video_url'        => (string) get_post_meta( $post_id, '_ldtwp_video_url', true ),
 			'video_poster'     => (string) get_post_meta( $post_id, '_ldtwp_video_poster', true ),
 			'accent_color'     => (string) get_post_meta( $post_id, '_ldtwp_accent_color', true ),
+			'badge_slug'       => (string) get_post_meta( $post_id, '_ldtwp_badge_slug', true ),
 			'badge_text'       => (string) get_post_meta( $post_id, '_ldtwp_badge_text', true ),
 			'icon'             => (string) ( get_post_meta( $post_id, '_ldtwp_icon', true ) ?: 'dot' ),
 			'icon_image'       => (string) get_post_meta( $post_id, '_ldtwp_icon_image', true ),

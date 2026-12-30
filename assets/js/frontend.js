@@ -184,33 +184,26 @@
 			});
 		});
 
-		// 4. Live Search + Category + Year Range Combined Filters.
+		// 4. Compact Live Search + Badges Bar Combined Filters.
 		const searchInput = wrapper.querySelector('.ldtwp-search-input');
-		const yearFromInput = wrapper.querySelector('[data-year-filter="from"]');
-		const yearToInput = wrapper.querySelector('[data-year-filter="to"]');
-		const catBtns = Array.from(wrapper.querySelectorAll('.ldtwp-cat-pill'));
+		const badgeBtns = Array.from(wrapper.querySelectorAll('.ldtwp-badge-pill'));
 		const noResults = wrapper.querySelector('.ldtwp-no-results');
 
-		let activeCat = 'all';
+		let activeBadge = 'all';
 
 		const applyFilters = () => {
 			const term = (searchInput?.value || '').trim().toLowerCase();
-			const yFrom = yearFromInput && yearFromInput.value !== '' ? parseInt(yearFromInput.value, 10) : null;
-			const yTo = yearToInput && yearToInput.value !== '' ? parseInt(yearToInput.value, 10) : null;
 			const items = Array.from(wrapper.querySelectorAll('.ldtwp-item'));
 
 			let visibleCount = 0;
 			items.forEach((item) => {
 				const itemSearch = (item.getAttribute('data-search') || '').toLowerCase();
-				const itemCats = (item.getAttribute('data-cats') || '').split(',').filter(Boolean);
-				const itemYear = parseInt(item.getAttribute('data-year') || '0', 10);
+				const itemBadge = (item.getAttribute('data-badge') || '').toLowerCase();
 
 				const matchText = !term || itemSearch.includes(term);
-				const matchCat = activeCat === 'all' || itemCats.includes(activeCat);
-				const matchFrom = yFrom === null || Number.isNaN(yFrom) || itemYear >= yFrom;
-				const matchTo = yTo === null || Number.isNaN(yTo) || itemYear <= yTo;
+				const matchBadge = activeBadge === 'all' || itemBadge === activeBadge;
 
-				const visible = matchText && matchCat && matchFrom && matchTo;
+				const visible = matchText && matchBadge;
 				item.classList.toggle('is-filtered-out', !visible);
 				if (visible) {
 					item.classList.add('is-visible');
@@ -224,12 +217,10 @@
 		};
 
 		searchInput?.addEventListener('input', applyFilters);
-		yearFromInput?.addEventListener('input', applyFilters);
-		yearToInput?.addEventListener('input', applyFilters);
-		catBtns.forEach((btn) => {
+		badgeBtns.forEach((btn) => {
 			btn.addEventListener('click', () => {
-				activeCat = btn.getAttribute('data-cat-filter') || 'all';
-				catBtns.forEach((b) => {
+				activeBadge = (btn.getAttribute('data-badge-filter') || 'all').toLowerCase();
+				badgeBtns.forEach((b) => {
 					const active = b === btn;
 					b.classList.toggle('is-active', active);
 					b.setAttribute('aria-pressed', String(active));

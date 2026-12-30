@@ -61,13 +61,15 @@ final class Renderer {
 		$opts      = Options::all();
 		$style_var = self::build_css_variables( $config, $opts );
 
-		// Recolectar categorías y grupos (años/etapas) únicos para filtros y Year Navigator.
-		$categories = [];
-		$groups     = [];
+		// Inyectar las variables configuradas vía wp_add_inline_style para garantizar que el tema nunca las elimine ni sobrescriba.
+		wp_add_inline_style(
+			'ldtwp-frontend',
+			sprintf( '#%s.ldtwp-wrapper { %s }', esc_attr( $uid ), $style_var )
+		);
+
+		// Recolectar grupos (años/etapas) únicos para Year Navigator y Tabs.
+		$groups = [];
 		foreach ( $items as $item ) {
-			foreach ( $item['categories'] as $cat ) {
-				$categories[ $cat['slug'] ] = $cat['name'];
-			}
 			$group_key = sanitize_title( (string) $item['group_label'] );
 			if ( '' !== $group_key && ! isset( $groups[ $group_key ] ) ) {
 				$groups[ $group_key ] = (string) $item['group_label'];
@@ -119,7 +121,8 @@ final class Renderer {
 			data-max-pages="<?php echo esc_attr( (string) $query->max_num_pages ); ?>"
 			aria-label="<?php esc_attr_e( 'Línea de tiempo interactiva', 'linea-de-tiempo-wp' ); ?>"
 		>
-			<?php self::render_toolbar( $uid, $config, $categories ); ?>
+			<?php self::render_toolbar( $uid, $config ); ?>
+			<?php self::render_badges_bar( $opts ); ?>
 
 			<?php if ( empty( $items ) ) : ?>
 				<div class="ldtwp-empty" role="status">
@@ -172,69 +175,85 @@ final class Renderer {
 	}
 
 	/**
-	 * Renderiza la barra superior de herramientas (Buscador en vivo, categorías, rango de años y Dark Mode toggle).
+	 * Renderiza la barra superior compacta con ÚNICAMENTE el cuadro de búsqueda y el botón Dark/Light.
 	 *
-	 * @param string                $uid        ID único de la instancia.
-	 * @param array<string, mixed>  $config     Configuración normalizada.
-	 * @param array<string, string> $categories Categorías disponibles.
+	 * @param string               $uid    ID único de la instancia.
+	 * @param array<string, mixed> $config Configuración normalizada.
 	 * @return void
 	 */
-	private static function render_toolbar( string $uid, array $config, array $categories ): void {
+	private static function render_toolbar( string $uid, array $config ): void {
 		$has_search   = (bool) $config['live_search'];
-		$has_cats     = (bool) $config['category_filters'] && count( $categories ) > 1;
-		$has_years    = (bool) $config['year_range_filter'];
 		$has_dark_btn = (bool) $config['show_dark_toggle'];
 
-		if ( ! $has_search && ! $has_cats && ! $has_years && ! $has_dark_btn ) {
+		if ( ! $has_search && ! $has_dark_btn ) {
 			return;
 		}
 		?>
-		<div class="ldtwp-toolbar" role="region" aria-label="<?php esc_attr_e( 'Controles de filtrado y visualización', 'linea-de-tiempo-wp' ); ?>">
-			<div class="ldtwp-toolbar-row">
-				<?php if ( $has_search ) : ?>
-					<div class="ldtwp-search-box">
-						<label class="screen-reader-text" for="<?php echo esc_attr( $uid . '-search' ); ?>"><?php esc_html_e( 'Buscar historias', 'linea-de-tiempo-wp' ); ?></label>
-						<svg class="ldtwp-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 104.47 10l4.76 4.77 1.41-1.41-4.77-4.76A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
-						<input
-							type="search"
-							id="<?php echo esc_attr( $uid . '-search' ); ?>"
-							class="ldtwp-search-input"
-							placeholder="<?php esc_attr_e( 'Buscar hito, año o palabra clave…', 'linea-de-tiempo-wp' ); ?>"
-							autocomplete="off"
-						/>
-					</div>
-				<?php endif; ?>
-
-				<?php if ( $has_years ) : ?>
-					<div class="ldtwp-year-range">
-						<label class="screen-reader-text" for="<?php echo esc_attr( $uid . '-yfrom' ); ?>"><?php esc_html_e( 'Desde año', 'linea-de-tiempo-wp' ); ?></label>
-						<input type="number" id="<?php echo esc_attr( $uid . '-yfrom' ); ?>" class="ldtwp-year-input" data-year-filter="from" placeholder="<?php esc_attr_e( 'Desde año', 'linea-de-tiempo-wp' ); ?>" />
-						<span class="ldtwp-year-sep" aria-hidden="true">—</span>
-						<label class="screen-reader-text" for="<?php echo esc_attr( $uid . '-yto' ); ?>"><?php esc_html_e( 'Hasta año', 'linea-de-tiempo-wp' ); ?></label>
-						<input type="number" id="<?php echo esc_attr( $uid . '-yto' ); ?>" class="ldtwp-year-input" data-year-filter="to" placeholder="<?php esc_attr_e( 'Hasta año', 'linea-de-tiempo-wp' ); ?>" />
-					</div>
-				<?php endif; ?>
-
-				<?php if ( $has_dark_btn ) : ?>
-					<button type="button" class="ldtwp-dark-toggle" aria-pressed="false" aria-label="<?php esc_attr_e( 'Alternar modo oscuro', 'linea-de-tiempo-wp' ); ?>">
-						<span class="ldtwp-icon-sun" aria-hidden="true">☀️</span>
-						<span class="ldtwp-icon-moon" aria-hidden="true">🌙</span>
-					</button>
-				<?php endif; ?>
-			</div>
-
-			<?php if ( $has_cats ) : ?>
-				<div class="ldtwp-cat-filters" role="group" aria-label="<?php esc_attr_e( 'Filtrar por categoría', 'linea-de-tiempo-wp' ); ?>">
-					<button type="button" class="ldtwp-cat-pill is-active" data-cat-filter="all" aria-pressed="true">
-						<?php esc_html_e( 'Todas', 'linea-de-tiempo-wp' ); ?>
-					</button>
-					<?php foreach ( $categories as $slug => $name ) : ?>
-						<button type="button" class="ldtwp-cat-pill" data-cat-filter="<?php echo esc_attr( $slug ); ?>" aria-pressed="false">
-							<?php echo esc_html( $name ); ?>
-						</button>
-					<?php endforeach; ?>
+		<div class="ldtwp-toolbar" role="region" aria-label="<?php esc_attr_e( 'Búsqueda y modo de color', 'linea-de-tiempo-wp' ); ?>">
+			<?php if ( $has_search ) : ?>
+				<div class="ldtwp-search-box">
+					<label class="screen-reader-text" for="<?php echo esc_attr( $uid . '-search' ); ?>"><?php esc_html_e( 'Buscar historias', 'linea-de-tiempo-wp' ); ?></label>
+					<svg class="ldtwp-search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 104.47 10l4.76 4.77 1.41-1.41-4.77-4.76A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+					<input
+						type="search"
+						id="<?php echo esc_attr( $uid . '-search' ); ?>"
+						class="ldtwp-search-input"
+						placeholder="<?php esc_attr_e( 'Buscar en la línea de tiempo…', 'linea-de-tiempo-wp' ); ?>"
+						autocomplete="off"
+					/>
 				</div>
 			<?php endif; ?>
+
+			<?php if ( $has_dark_btn ) : ?>
+				<button type="button" class="ldtwp-dark-toggle" aria-pressed="false" aria-label="<?php esc_attr_e( 'Alternar modo oscuro o claro', 'linea-de-tiempo-wp' ); ?>" title="<?php esc_attr_e( 'Cambiar modo Claro / Oscuro', 'linea-de-tiempo-wp' ); ?>">
+					<svg class="ldtwp-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5h1v3h-2V2h1zm0 17h1v3h-2v-3h1zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42-2.12-2.12zm12.02 12.02l1.42-1.42 2.12 2.12-1.42 1.42-2.12-2.12zM18.36 4.22l1.42 1.42-2.12 2.12-1.42-1.42 2.12-2.12zM6.34 16.24l1.42 1.42-2.12 2.12-1.42-1.42 2.12-2.12z"/></svg>
+					<svg class="ldtwp-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.3 3a9 9 0 109.7 9.7A7 7 0 0112.3 3z"/></svg>
+				</button>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Renderiza la barra de Badges (etiquetas destacadas configurables) antes de la línea de tiempo.
+	 *
+	 * @param array<string, mixed> $opts Opciones globales.
+	 * @return void
+	 */
+	private static function render_badges_bar( array $opts ): void {
+		if ( empty( $opts['show_badges_bar'] ) ) {
+			return;
+		}
+		$badges = is_array( $opts['badges'] ?? null ) && ! empty( $opts['badges'] ) ? $opts['badges'] : Options::get_default_badges();
+		if ( empty( $badges ) ) {
+			return;
+		}
+		?>
+		<div class="ldtwp-badges-bar" role="group" aria-label="<?php esc_attr_e( 'Etiquetas destacadas', 'linea-de-tiempo-wp' ); ?>">
+			<button type="button" class="ldtwp-badge-pill ldtwp-badge-pill-all is-active" data-badge-filter="all" aria-pressed="true">
+				<?php esc_html_e( 'TODOS', 'linea-de-tiempo-wp' ); ?>
+			</button>
+			<?php foreach ( $badges as $badge ) : ?>
+				<?php
+				$slug  = sanitize_title( (string) ( $badge['slug'] ?? $badge['label'] ?? '' ) );
+				$label = (string) ( $badge['label'] ?? '' );
+				$bg    = (string) ( $badge['color'] ?? '#4f46e5' );
+				$fg    = (string) ( $badge['text_color'] ?? '#ffffff' );
+				if ( '' === $slug || '' === $label ) {
+					continue;
+				}
+				?>
+				<button
+					type="button"
+					class="ldtwp-badge-pill"
+					data-badge-filter="<?php echo esc_attr( $slug ); ?>"
+					aria-pressed="false"
+					style="--ldtwp-badge-bg:<?php echo esc_attr( $bg ); ?>;--ldtwp-badge-fg:<?php echo esc_attr( $fg ); ?>;"
+				>
+					<span class="ldtwp-badge-dot" aria-hidden="true"></span>
+					<span><?php echo esc_html( $label ); ?></span>
+				</button>
+			<?php endforeach; ?>
 		</div>
 		<?php
 	}
@@ -358,9 +377,17 @@ final class Renderer {
 			$global_idx = $index_offset + $i;
 			$side_class = ( 0 === $global_idx % 2 ) ? 'ldtwp-side-left' : 'ldtwp-side-right';
 			$group_slug = sanitize_title( (string) $item['group_label'] );
-			$cat_slugs  = implode( ',', array_map( static fn( array $c ): string => $c['slug'], $item['categories'] ) );
+			$badge_slug = (string) ( $item['badge_slug'] ?? '' );
 			$search_str = strtolower( wp_strip_all_tags( $item['title'] . ' ' . $item['date_label'] . ' ' . $item['badge_text'] . ' ' . $item['excerpt'] ) );
-			$accent     = '' !== $item['accent_color'] ? '--ldtwp-item-accent:' . $item['accent_color'] . ';' : '';
+			$accent_val = '' !== $item['accent_color'] ? $item['accent_color'] : ( ! empty( $item['badge_color'] ) ? (string) $item['badge_color'] : '' );
+			$accent     = '' !== $accent_val ? '--ldtwp-item-accent:' . $accent_val . ';' : '';
+			$badge_style = '';
+			if ( ! empty( $item['badge_color'] ) ) {
+				$badge_style .= 'background:' . $item['badge_color'] . ';';
+			}
+			if ( ! empty( $item['badge_text_color'] ) ) {
+				$badge_style .= 'color:' . $item['badge_text_color'] . ';';
+			}
 
 			$modal_payload = wp_json_encode(
 				[
@@ -384,7 +411,7 @@ final class Renderer {
 				style="<?php echo esc_attr( $accent ); ?>"
 				data-group="<?php echo esc_attr( $group_slug ); ?>"
 				data-year="<?php echo esc_attr( (string) $item['signed_year'] ); ?>"
-				data-cats="<?php echo esc_attr( $cat_slugs ); ?>"
+				data-badge="<?php echo esc_attr( $badge_slug ); ?>"
 				data-search="<?php echo esc_attr( $search_str ); ?>"
 			>
 				<div class="ldtwp-node" aria-hidden="true">
@@ -405,7 +432,7 @@ final class Renderer {
 								<?php echo esc_html( $item['date_label'] ); ?>
 							</time>
 							<?php if ( '' !== $item['badge_text'] ) : ?>
-								<span class="ldtwp-badge"><?php echo esc_html( $item['badge_text'] ); ?></span>
+								<span class="ldtwp-badge" <?php echo '' !== $badge_style ? 'style="' . esc_attr( $badge_style ) . '"' : ''; ?>><?php echo esc_html( $item['badge_text'] ); ?></span>
 							<?php endif; ?>
 						</div>
 						<?php if ( '' !== $item['step_sublabel'] ) : ?>
@@ -435,23 +462,17 @@ final class Renderer {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( ! empty( $item['categories'] ) || 'none' !== $item['action_mode'] ) : ?>
+					<?php if ( 'none' !== $item['action_mode'] ) : ?>
 						<footer class="ldtwp-card-footer">
-							<?php if ( ! empty( $item['categories'] ) ) : ?>
-								<div class="ldtwp-tags">
-									<?php foreach ( $item['categories'] as $cat ) : ?>
-										<span class="ldtwp-tag"><?php echo esc_html( $cat['name'] ); ?></span>
-									<?php endforeach; ?>
-								</div>
-							<?php endif; ?>
-
 							<?php if ( 'modal' === $item['action_mode'] ) : ?>
 								<button type="button" class="ldtwp-read-more ldtwp-open-modal" data-modal="<?php echo esc_attr( (string) $modal_payload ); ?>">
-									<?php echo esc_html( $read_more_txt ); ?> <span aria-hidden="true">&rarr;</span>
+									<span><?php echo esc_html( $read_more_txt ); ?></span>
+									<span aria-hidden="true">&rarr;</span>
 								</button>
 							<?php elseif ( 'link' === $item['action_mode'] ) : ?>
 								<a class="ldtwp-read-more" href="<?php echo esc_url( $item['permalink'] ); ?>" <?php echo $item['link_new_tab'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
-									<?php echo esc_html( $read_more_txt ); ?> <span aria-hidden="true">&rarr;</span>
+									<span><?php echo esc_html( $read_more_txt ); ?></span>
+									<span aria-hidden="true">&rarr;</span>
 								</a>
 							<?php endif; ?>
 						</footer>
@@ -609,13 +630,15 @@ final class Renderer {
 	 */
 	private static function build_css_variables( array $config, array $opts ): string {
 		$font_map = [
-			'system'  => '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif',
-			'inter'   => '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-			'serif'   => 'Georgia, "Times New Roman", serif',
-			'mono'    => 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-			'inherit' => 'inherit',
+			'inter'        => '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'poppins'      => '"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'plus-jakarta' => '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'system'       => '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif',
+			'serif'        => 'Georgia, "Times New Roman", serif',
+			'mono'         => 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+			'inherit'      => 'inherit',
 		];
-		$font = $font_map[ $opts['font_family'] ] ?? $font_map['system'];
+		$font = $font_map[ $opts['font_family'] ] ?? $font_map['inter'];
 
 		$vars = [
 			'--ldtwp-primary'       => $config['primary_color'],

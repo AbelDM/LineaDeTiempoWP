@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.0.0`
+- **Versión actual:** `1.1.0`
 
 ---
 
@@ -112,6 +112,13 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.1.0 — Mejora Estética, Badges Configurables y Buscador Compacto
+- **Aplicación garantizada de colores, fuentes y botones:** inyección de variables CSS `--ldtwp-*` vía `wp_add_inline_style`, carga condicional de Google Fonts (`Inter`, `Poppins`, `Plus Jakarta Sans`) y resets aislados contra estilos de temas WordPress.
+- **4 Badges destacados configurables antes de la línea de tiempo:** `INTERNO` (oro `#D4AF37`), `EXTERNO` (celeste `#38BDF8`), `CONTEXTO` (rosa `#F472B6`) y `ACCIONES` (verde manzana `#84CC16`), con textos/colores editables y posibilidad de añadir más badges desde Ajustes y seleccionarlos en cada historia.
+- **Buscador compacto:** barra minimalista de una sola fila con únicamente el campo de búsqueda y el botón Dark/Light.
+- **Tarjetas limpias:** eliminadas las categorías visibles en tarjetas y en la línea de tiempo.
+- **Responsive reforzado:** optimizado para móviles, tablets y escritorio sin desbordamiento horizontal.
 
 ### 1.0.0 — Lanzamiento Inicial
 - Arquitectura OOP PSR-4 (`LineaDeTiempoWP\`) con hardening OWASP y 100% Zero-jQuery en frontend.

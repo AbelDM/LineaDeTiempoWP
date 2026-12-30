@@ -64,9 +64,10 @@ final class SampleData {
 				'month'   => 0,
 				'day'     => 0,
 				'order'   => 1,
-				'color'   => '#d97706',
-				'icon'    => 'book',
-				'badge'   => __( 'Antigüedad', 'linea-de-tiempo-wp' ),
+				'color'      => '#D4AF37',
+				'icon'       => 'book',
+				'badge_slug' => 'contexto',
+				'badge'      => '',
 			],
 			[
 				'title'   => __( 'Imprenta de Gutenberg', 'linea-de-tiempo-wp' ),
@@ -77,9 +78,10 @@ final class SampleData {
 				'month'   => 5,
 				'day'     => 10,
 				'order'   => 2,
-				'color'   => '#0891b2',
-				'icon'    => 'award',
-				'badge'   => __( 'Renacimiento', 'linea-de-tiempo-wp' ),
+				'color'      => '#38BDF8',
+				'icon'       => 'award',
+				'badge_slug' => 'externo',
+				'badge'      => '',
 			],
 			[
 				'title'   => __( 'Llegada del Hombre a la Luna', 'linea-de-tiempo-wp' ),
@@ -90,9 +92,10 @@ final class SampleData {
 				'month'   => 7,
 				'day'     => 20,
 				'order'   => 3,
-				'color'   => '#4f46e5',
-				'icon'    => 'rocket',
-				'badge'   => __( 'Hito Espacial', 'linea-de-tiempo-wp' ),
+				'color'      => '#F472B6',
+				'icon'       => 'rocket',
+				'badge_slug' => 'contexto',
+				'badge'      => '',
 			],
 			[
 				'title'   => __( 'Nacimiento de la World Wide Web', 'linea-de-tiempo-wp' ),
@@ -103,9 +106,10 @@ final class SampleData {
 				'month'   => 8,
 				'day'     => 6,
 				'order'   => 4,
-				'color'   => '#2563eb',
-				'icon'    => 'globe',
-				'badge'   => __( 'Tecnología', 'linea-de-tiempo-wp' ),
+				'color'      => '#38BDF8',
+				'icon'       => 'globe',
+				'badge_slug' => 'externo',
+				'badge'      => '',
 			],
 			[
 				'title'   => __( 'Expansión Global y Arquitectura Moderna', 'linea-de-tiempo-wp' ),
@@ -116,9 +120,10 @@ final class SampleData {
 				'month'   => 3,
 				'day'     => 15,
 				'order'   => 5,
-				'color'   => '#10b981',
-				'icon'    => 'code',
-				'badge'   => __( 'Actualidad', 'linea-de-tiempo-wp' ),
+				'color'      => '#D4AF37',
+				'icon'       => 'code',
+				'badge_slug' => 'interno',
+				'badge'      => '',
 			],
 			[
 				'title'   => __( 'Fase Futura: Inteligencia y Automatización', 'linea-de-tiempo-wp' ),
@@ -130,9 +135,10 @@ final class SampleData {
 				'day'     => 1,
 				'step'    => __( 'Fase 06 — Roadmap', 'linea-de-tiempo-wp' ),
 				'order'   => 6,
-				'color'   => '#9333ea',
-				'icon'    => 'star',
-				'badge'   => __( 'Roadmap', 'linea-de-tiempo-wp' ),
+				'color'      => '#84CC16',
+				'icon'       => 'star',
+				'badge_slug' => 'acciones',
+				'badge'      => '',
 			],
 		];
 
@@ -168,6 +174,7 @@ final class SampleData {
 			update_post_meta( $post_id, '_ldtwp_manual_order', $item['order'] );
 			update_post_meta( $post_id, '_ldtwp_accent_color', $item['color'] );
 			update_post_meta( $post_id, '_ldtwp_icon', $item['icon'] );
+			update_post_meta( $post_id, '_ldtwp_badge_slug', $item['badge_slug'] ?? '' );
 			update_post_meta( $post_id, '_ldtwp_badge_text', $item['badge'] );
 			update_post_meta( $post_id, '_ldtwp_media_type', 'none' );
 			update_post_meta( $post_id, '_ldtwp_action_mode', 'default' );

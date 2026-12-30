@@ -295,6 +295,27 @@ final class Query {
 		$custom_link = $is_story ? (string) ( $meta['custom_link'] ?? '' ) : '';
 		$permalink   = '' !== $custom_link ? $custom_link : (string) get_permalink( $post_id );
 
+		// Resolver badge configurado (INTERNO, EXTERNO, CONTEXTO, ACCIONES o personalizados).
+		$badge_slug       = $is_story ? (string) ( $meta['badge_slug'] ?? '' ) : '';
+		$badge_text       = $is_story ? (string) ( $meta['badge_text'] ?? '' ) : '';
+		$badge_color      = '';
+		$badge_text_color = '';
+
+		$configured_badges = Options::get( 'badges', Options::get_default_badges() );
+		if ( is_array( $configured_badges ) ) {
+			foreach ( $configured_badges as $b ) {
+				$cfg_slug  = (string) ( $b['slug'] ?? '' );
+				$cfg_label = (string) ( $b['label'] ?? '' );
+				if ( ( '' !== $badge_slug && $cfg_slug === $badge_slug ) || ( '' === $badge_slug && '' !== $badge_text && sanitize_title( $badge_text ) === $cfg_slug ) ) {
+					$badge_slug       = $cfg_slug;
+					$badge_text       = '' !== $badge_text ? $badge_text : $cfg_label;
+					$badge_color      = (string) ( $b['color'] ?? '' );
+					$badge_text_color = (string) ( $b['text_color'] ?? '' );
+					break;
+				}
+			}
+		}
+
 		return [
 			'id'                 => $post_id,
 			'title'              => get_the_title( $post_id ),
@@ -314,7 +335,10 @@ final class Query {
 			'video_url'          => $is_password_locked ? '' : (string) ( $meta['video_url'] ?? '' ),
 			'video_poster'       => $is_password_locked ? '' : (string) ( $meta['video_poster'] ?? $featured_url ),
 			'accent_color'       => $is_story ? (string) ( $meta['accent_color'] ?? '' ) : '',
-			'badge_text'         => $is_story ? (string) ( $meta['badge_text'] ?? '' ) : '',
+			'badge_slug'         => $badge_slug,
+			'badge_text'         => $badge_text,
+			'badge_color'        => $badge_color,
+			'badge_text_color'   => $badge_text_color,
 			'icon'               => $is_story ? (string) ( $meta['icon'] ?? 'dot' ) : 'dot',
 			'icon_image'         => $is_story ? (string) ( $meta['icon_image'] ?? '' ) : '',
 			'permalink'          => $permalink,

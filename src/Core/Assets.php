@@ -96,6 +96,16 @@ final class Assets {
 		wp_enqueue_style( 'ldtwp-frontend' );
 		wp_enqueue_script( 'ldtwp-frontend' );
 
+		$font_family = (string) Options::get( 'font_family', 'inter' );
+		$google_fonts = [
+			'inter'        => 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+			'poppins'      => 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
+			'plus-jakarta' => 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+		];
+		if ( isset( $google_fonts[ $font_family ] ) ) {
+			wp_enqueue_style( 'ldtwp-google-font', $google_fonts[ $font_family ], [], null );
+		}
+
 		$custom_css = (string) Options::get( 'custom_css', '' );
 		if ( '' !== trim( $custom_css ) ) {
 			wp_add_inline_style( 'ldtwp-frontend', $custom_css );

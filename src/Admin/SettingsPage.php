@@ -301,7 +301,58 @@ final class SettingsPage {
 							</div>
 
 							<div class="ldtwp-toggles-grid">
-								<?php self::render_toggle( 'show_dark_toggle', __( 'Mostrar interruptor de Modo Oscuro al visitante', 'linea-de-tiempo-wp' ), (bool) $opts['show_dark_toggle'] ); ?>
+								<?php
+								self::render_toggle( 'show_dark_toggle', __( 'Mostrar interruptor de Modo Oscuro al visitante', 'linea-de-tiempo-wp' ), (bool) $opts['show_dark_toggle'] );
+								self::render_toggle( 'show_badges_bar', __( 'Mostrar barra de Badges destacados antes de la línea de tiempo', 'linea-de-tiempo-wp' ), (bool) $opts['show_badges_bar'] );
+								?>
+							</div>
+						</div>
+
+						<!-- Gestor de Badges (Etiquetas Destacadas) -->
+						<div class="ldtwp-card-box">
+							<div class="ldtwp-badges-head">
+								<div>
+									<h2><?php esc_html_e( 'Badges / Etiquetas Destacadas', 'linea-de-tiempo-wp' ); ?></h2>
+									<p class="description"><?php esc_html_e( 'Se muestran antes de la línea de tiempo como leyenda y filtro interactivo. Personaliza texto, color de fondo y color de texto, o agrega más badges.', 'linea-de-tiempo-wp' ); ?></p>
+								</div>
+								<button type="button" class="ldtwp-btn ldtwp-btn-secondary" id="ldtwp_add_badge_btn">
+									+ <?php esc_html_e( 'Añadir Badge', 'linea-de-tiempo-wp' ); ?>
+								</button>
+							</div>
+							<div class="ldtwp-badges-editor" id="ldtwp_badges_editor">
+								<?php
+								$badges_list = is_array( $opts['badges'] ?? null ) && ! empty( $opts['badges'] ) ? $opts['badges'] : Options::get_default_badges();
+								foreach ( $badges_list as $idx => $badge ) :
+									$b_slug  = (string) ( $badge['slug'] ?? sanitize_title( (string) ( $badge['label'] ?? '' ) ) );
+									$b_label = (string) ( $badge['label'] ?? '' );
+									$b_color = (string) ( $badge['color'] ?? '#4f46e5' );
+									$b_text  = (string) ( $badge['text_color'] ?? '#ffffff' );
+									?>
+									<div class="ldtwp-badge-row" data-badge-row>
+										<input type="hidden" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][slug]" value="<?php echo esc_attr( $b_slug ); ?>" />
+										<div class="ldtwp-badge-col-label">
+											<label><?php esc_html_e( 'Texto del badge', 'linea-de-tiempo-wp' ); ?></label>
+											<input type="text" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][label]" value="<?php echo esc_attr( $b_label ); ?>" class="ldtwp-input" required />
+										</div>
+										<div class="ldtwp-badge-col-color">
+											<label><?php esc_html_e( 'Color fondo', 'linea-de-tiempo-wp' ); ?></label>
+											<div class="ldtwp-color-row">
+												<input type="color" value="<?php echo esc_attr( str_starts_with( $b_color, '#' ) ? $b_color : '#4f46e5' ); ?>" data-sync-sibling />
+												<input type="text" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][color]" value="<?php echo esc_attr( $b_color ); ?>" class="ldtwp-input" />
+											</div>
+										</div>
+										<div class="ldtwp-badge-col-color">
+											<label><?php esc_html_e( 'Color texto', 'linea-de-tiempo-wp' ); ?></label>
+											<div class="ldtwp-color-row">
+												<input type="color" value="<?php echo esc_attr( str_starts_with( $b_text, '#' ) ? $b_text : '#ffffff' ); ?>" data-sync-sibling />
+												<input type="text" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][text_color]" value="<?php echo esc_attr( $b_text ); ?>" class="ldtwp-input" />
+											</div>
+										</div>
+										<div class="ldtwp-badge-col-actions">
+											<button type="button" class="ldtwp-btn ldtwp-btn-danger ldtwp-remove-badge" title="<?php esc_attr_e( 'Eliminar badge', 'linea-de-tiempo-wp' ); ?>">&times;</button>
+										</div>
+									</div>
+								<?php endforeach; ?>
 							</div>
 						</div>
 					</div>
@@ -314,9 +365,11 @@ final class SettingsPage {
 								<div class="ldtwp-field">
 									<label for="ldtwp_font_family"><strong><?php esc_html_e( 'Familia tipográfica', 'linea-de-tiempo-wp' ); ?></strong></label>
 									<select id="ldtwp_font_family" name="ldtwp[font_family]" class="ldtwp-select">
-										<option value="system" <?php selected( $opts['font_family'], 'system' ); ?>><?php esc_html_e( 'System UI moderna (Máximo rendimiento)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="inter" <?php selected( $opts['font_family'], 'inter' ); ?>><?php esc_html_e( 'Inter (Google Font moderna — Recomendada)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="poppins" <?php selected( $opts['font_family'], 'poppins' ); ?>><?php esc_html_e( 'Poppins (Google Font geométrica)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="plus-jakarta" <?php selected( $opts['font_family'], 'plus-jakarta' ); ?>><?php esc_html_e( 'Plus Jakarta Sans (Google Font editorial)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="system" <?php selected( $opts['font_family'], 'system' ); ?>><?php esc_html_e( 'System UI nativa (Máximo rendimiento)', 'linea-de-tiempo-wp' ); ?></option>
 										<option value="inherit" <?php selected( $opts['font_family'], 'inherit' ); ?>><?php esc_html_e( 'Heredar del tema activo', 'linea-de-tiempo-wp' ); ?></option>
-										<option value="inter" <?php selected( $opts['font_family'], 'inter' ); ?>><?php esc_html_e( 'Sans-Serif Geométrica (Inter)', 'linea-de-tiempo-wp' ); ?></option>
 										<option value="serif" <?php selected( $opts['font_family'], 'serif' ); ?>><?php esc_html_e( 'Editorial Serif', 'linea-de-tiempo-wp' ); ?></option>
 										<option value="mono" <?php selected( $opts['font_family'], 'mono' ); ?>><?php esc_html_e( 'Monoespaciada Técnica', 'linea-de-tiempo-wp' ); ?></option>
 									</select>

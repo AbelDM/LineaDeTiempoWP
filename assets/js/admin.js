@@ -63,7 +63,7 @@
 	}
 
 	/**
-	 * 2. Sincronización de selectores de color HEX/RGBA.
+	 * 2. Sincronización de selectores de color HEX/RGBA y gestor de Badges.
 	 */
 	function initColorSync() {
 		document.querySelectorAll('input[type="color"][data-sync-input]').forEach((picker) => {
@@ -78,6 +78,65 @@
 				}
 			});
 		});
+
+		const bindSiblingColor = (scope) => {
+			scope.querySelectorAll('input[type="color"][data-sync-sibling]').forEach((picker) => {
+				const textInput = picker.parentElement?.querySelector('input[type="text"]');
+				if (!textInput) return;
+				picker.addEventListener('input', () => {
+					textInput.value = picker.value;
+				});
+				textInput.addEventListener('input', () => {
+					if (/^#[0-9a-fA-F]{6}$/.test(textInput.value.trim())) {
+						picker.value = textInput.value.trim();
+					}
+				});
+			});
+		};
+
+		const badgesEditor = document.getElementById('ldtwp_badges_editor');
+		const addBadgeBtn = document.getElementById('ldtwp_add_badge_btn');
+		if (badgesEditor) {
+			bindSiblingColor(badgesEditor);
+
+			badgesEditor.addEventListener('click', (e) => {
+				const rem = e.target.closest('.ldtwp-remove-badge');
+				if (!rem) return;
+				rem.closest('[data-badge-row]')?.remove();
+			});
+
+			addBadgeBtn?.addEventListener('click', () => {
+				const idx = Date.now();
+				const row = document.createElement('div');
+				row.className = 'ldtwp-badge-row';
+				row.setAttribute('data-badge-row', '');
+				row.innerHTML = `
+					<div class="ldtwp-badge-col-label">
+						<label>Texto del badge</label>
+						<input type="text" name="ldtwp[badges][${idx}][label]" value="NUEVO BADGE" class="ldtwp-input" required />
+					</div>
+					<div class="ldtwp-badge-col-color">
+						<label>Color fondo</label>
+						<div class="ldtwp-color-row">
+							<input type="color" value="#6366f1" data-sync-sibling />
+							<input type="text" name="ldtwp[badges][${idx}][color]" value="#6366f1" class="ldtwp-input" />
+						</div>
+					</div>
+					<div class="ldtwp-badge-col-color">
+						<label>Color texto</label>
+						<div class="ldtwp-color-row">
+							<input type="color" value="#ffffff" data-sync-sibling />
+							<input type="text" name="ldtwp[badges][${idx}][text_color]" value="#ffffff" class="ldtwp-input" />
+						</div>
+					</div>
+					<div class="ldtwp-badge-col-actions">
+						<button type="button" class="ldtwp-btn ldtwp-btn-danger ldtwp-remove-badge" title="Eliminar badge">&times;</button>
+					</div>
+				`;
+				badgesEditor.appendChild(row);
+				bindSiblingColor(row);
+			});
+		}
 	}
 
 	/**

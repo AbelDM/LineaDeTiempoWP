@@ -72,6 +72,40 @@ final class Options {
 	}
 
 	/**
+	 * Badges (etiquetas destacadas) por defecto configurables.
+	 *
+	 * @return array<int, array{slug: string, label: string, color: string, text_color: string}>
+	 */
+	public static function get_default_badges(): array {
+		return [
+			[
+				'slug'       => 'interno',
+				'label'      => 'INTERNO',
+				'color'      => '#D4AF37',
+				'text_color' => '#1e293b',
+			],
+			[
+				'slug'       => 'externo',
+				'label'      => 'EXTERNO',
+				'color'      => '#38BDF8',
+				'text_color' => '#0f172a',
+			],
+			[
+				'slug'       => 'contexto',
+				'label'      => 'CONTEXTO',
+				'color'      => '#F472B6',
+				'text_color' => '#ffffff',
+			],
+			[
+				'slug'       => 'acciones',
+				'label'      => 'ACCIONES',
+				'color'      => '#84CC16',
+				'text_color' => '#0f172a',
+			],
+		];
+	}
+
+	/**
 	 * Valores por defecto de la configuración.
 	 *
 	 * @return array<string, mixed>
@@ -98,26 +132,30 @@ final class Options {
 			'line_color'           => '#cbd5e1',
 			'line_progress_color'  => '#4f46e5',
 			'card_bg'              => '#ffffff',
-			'card_text'            => '#1e293b',
-			'card_muted'           => '#64748b',
+			'card_text'            => '#0f172a',
+			'card_muted'           => '#475569',
 			'card_radius'          => 16,
-			'dark_mode'            => 'auto',
+			'dark_mode'            => 'light',
 			'show_dark_toggle'     => true,
 
+			// Badges configurables (4 por defecto + personalizables).
+			'show_badges_bar'      => true,
+			'badges'               => self::get_default_badges(),
+
 			// Tipografía y Espaciado.
-			'font_family'          => 'system',
+			'font_family'          => 'inter',
 			'title_size'           => 20,
 			'body_size'            => 15,
 			'date_size'            => 13,
-			'item_spacing'         => 36,
-			'container_max_width'  => 1160,
+			'item_spacing'         => 32,
+			'container_max_width'  => 1140,
 
 			// Funcionalidades superiores y Avanzado.
 			'scroll_progress'      => true,
 			'year_navigator'       => true,
 			'live_search'          => true,
-			'category_filters'     => true,
-			'year_range_filter'    => true,
+			'category_filters'     => false,
+			'year_range_filter'    => false,
 			'animation'            => 'fade-up',
 			'enable_schema'        => true,
 			'schema_type'          => 'ItemList',
@@ -259,12 +297,40 @@ final class Options {
 		$clean['card_radius']         = max( 0, min( 40, absint( $input['card_radius'] ?? $defaults['card_radius'] ) ) );
 
 		$dark_mode = sanitize_key( (string) ( $input['dark_mode'] ?? $defaults['dark_mode'] ) );
-		$clean['dark_mode']        = in_array( $dark_mode, [ 'auto', 'light', 'dark' ], true ) ? $dark_mode : 'auto';
+		$clean['dark_mode']        = in_array( $dark_mode, [ 'auto', 'light', 'dark' ], true ) ? $dark_mode : 'light';
 		$clean['show_dark_toggle'] = ! empty( $input['show_dark_toggle'] );
+
+		// Badges configurables.
+		$clean['show_badges_bar'] = array_key_exists( 'show_badges_bar', $input ) ? ! empty( $input['show_badges_bar'] ) : true;
+		$clean_badges             = [];
+		if ( isset( $input['badges'] ) && is_array( $input['badges'] ) ) {
+			foreach ( $input['badges'] as $badge ) {
+				if ( ! is_array( $badge ) ) {
+					continue;
+				}
+				$label = trim( sanitize_text_field( (string) ( $badge['label'] ?? '' ) ) );
+				if ( '' === $label ) {
+					continue;
+				}
+				$slug       = sanitize_title( (string) ( $badge['slug'] ?? $label ) );
+				$color      = self::sanitize_color( $badge['color'] ?? '#4f46e5', '#4f46e5' );
+				$text_color = self::sanitize_color( $badge['text_color'] ?? '#ffffff', '#ffffff' );
+				if ( '' === $slug ) {
+					continue;
+				}
+				$clean_badges[] = [
+					'slug'       => $slug,
+					'label'      => $label,
+					'color'      => $color,
+					'text_color' => $text_color,
+				];
+			}
+		}
+		$clean['badges'] = ! empty( $clean_badges ) ? $clean_badges : self::get_default_badges();
 
 		// Tipografía y espaciado.
 		$font = sanitize_key( (string) ( $input['font_family'] ?? $defaults['font_family'] ) );
-		$clean['font_family']         = in_array( $font, [ 'system', 'inter', 'serif', 'mono', 'inherit' ], true ) ? $font : 'system';
+		$clean['font_family']         = in_array( $font, [ 'system', 'inter', 'poppins', 'plus-jakarta', 'serif', 'mono', 'inherit' ], true ) ? $font : 'inter';
 		$clean['title_size']          = max( 14, min( 40, absint( $input['title_size'] ?? $defaults['title_size'] ) ) );
 		$clean['body_size']           = max( 12, min( 24, absint( $input['body_size'] ?? $defaults['body_size'] ) ) );
 		$clean['date_size']           = max( 10, min( 20, absint( $input['date_size'] ?? $defaults['date_size'] ) ) );
