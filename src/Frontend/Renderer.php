@@ -83,6 +83,9 @@ final class Renderer {
 			'ldtwp-theme-' . $config['dark_mode'],
 			'ldtwp-anim-' . $config['animation'],
 		];
+		if ( 'horizontal' === $config['layout'] && 1 === (int) $config['horizontal_visible'] ) {
+			$classes[] = 'ldtwp-h-single';
+		}
 		if ( '' !== $config['class'] ) {
 			$classes[] = $config['class'];
 		}
@@ -642,9 +645,15 @@ final class Renderer {
 			'--ldtwp-title-size'    => absint( $opts['title_size'] ) . 'px',
 			'--ldtwp-body-size'     => absint( $opts['body_size'] ) . 'px',
 			'--ldtwp-date-size'     => absint( $opts['date_size'] ) . 'px',
-			'--ldtwp-spacing'       => absint( $opts['item_spacing'] ) . 'px',
-			'--ldtwp-max-width'     => absint( $opts['container_max_width'] ) . 'px',
-			'--ldtwp-h-cols'        => (string) max( 1, min( 6, absint( $config['horizontal_visible'] ?? $opts['horizontal_visible'] ?? 3 ) ) ),
+			'--ldtwp-spacing'        => absint( $opts['item_spacing'] ) . 'px',
+			'--ldtwp-max-width'      => absint( $opts['container_max_width'] ) . 'px',
+			'--ldtwp-h-cols'         => (string) max( 1, min( 6, absint( $config['horizontal_visible'] ?? $opts['horizontal_visible'] ?? 3 ) ) ),
+			'--ldtwp-btn-bg'         => (string) ( $opts['btn_bg'] ?? '#4f46e5' ),
+			'--ldtwp-btn-text'       => (string) ( $opts['btn_text'] ?? '#ffffff' ),
+			'--ldtwp-btn-hover-bg'   => (string) ( $opts['btn_hover_bg'] ?? '#3730a3' ),
+			'--ldtwp-btn-hover-text' => (string) ( $opts['btn_hover_text'] ?? '#ffffff' ),
+			'--ldtwp-btn-size'       => absint( $opts['btn_font_size'] ?? 14 ) . 'px',
+			'--ldtwp-btn-weight'     => (string) absint( $opts['btn_font_weight'] ?? 700 ),
 		];
 
 		$chunks = [];

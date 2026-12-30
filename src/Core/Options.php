@@ -124,7 +124,7 @@ final class Options {
 			'date_format'          => 'd M Y',
 			'content_mode'         => 'excerpt',
 			'excerpt_length'       => 28,
-			'read_more_text'       => 'Leer historia completa',
+			'read_more_text'       => 'Leer hito',
 			'open_in_modal'        => true,
 
 			// Diseño, Skins, Colores y Modo Oscuro.
@@ -138,6 +138,14 @@ final class Options {
 			'card_radius'          => 16,
 			'dark_mode'            => 'light',
 			'show_dark_toggle'     => true,
+
+			// Botón Leer Hito.
+			'btn_bg'               => '#4f46e5',
+			'btn_text'             => '#ffffff',
+			'btn_hover_bg'         => '#3730a3',
+			'btn_hover_text'       => '#ffffff',
+			'btn_font_size'        => 14,
+			'btn_font_weight'      => 700,
 
 			// Badges configurables (4 por defecto + personalizables).
 			'show_badges_bar'      => true,
@@ -354,6 +362,15 @@ final class Options {
 		$dark_mode = sanitize_key( (string) ( $input['dark_mode'] ?? $defaults['dark_mode'] ) );
 		$clean['dark_mode']        = in_array( $dark_mode, [ 'auto', 'light', 'dark' ], true ) ? $dark_mode : 'light';
 		$clean['show_dark_toggle'] = ! empty( $input['show_dark_toggle'] );
+
+		// Botón Leer Hito.
+		$clean['btn_bg']         = self::sanitize_color( $input['btn_bg'] ?? $defaults['btn_bg'], $defaults['btn_bg'] );
+		$clean['btn_text']       = self::sanitize_color( $input['btn_text'] ?? $defaults['btn_text'], $defaults['btn_text'] );
+		$clean['btn_hover_bg']   = self::sanitize_color( $input['btn_hover_bg'] ?? $defaults['btn_hover_bg'], $defaults['btn_hover_bg'] );
+		$clean['btn_hover_text'] = self::sanitize_color( $input['btn_hover_text'] ?? $defaults['btn_hover_text'], $defaults['btn_hover_text'] );
+		$clean['btn_font_size']  = max( 11, min( 24, absint( $input['btn_font_size'] ?? $defaults['btn_font_size'] ) ) );
+		$btn_weight              = absint( $input['btn_font_weight'] ?? $defaults['btn_font_weight'] );
+		$clean['btn_font_weight'] = in_array( $btn_weight, [ 400, 500, 600, 700, 800, 900 ], true ) ? $btn_weight : 700;
 
 		// Badges configurables.
 		$clean['show_badges_bar'] = array_key_exists( 'show_badges_bar', $input ) ? ! empty( $input['show_badges_bar'] ) : true;

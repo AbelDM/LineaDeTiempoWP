@@ -314,6 +314,48 @@ final class SettingsPage {
 							</div>
 						</div>
 
+						<!-- Personalización del botón "Leer Hito" -->
+						<div class="ldtwp-card-box">
+							<h2><?php esc_html_e( 'Botón "Leer Hito"', 'linea-de-tiempo-wp' ); ?></h2>
+							<div class="ldtwp-field-grid">
+								<?php
+								$btn_colors = [
+									'btn_bg'         => __( 'Color de fondo del botón', 'linea-de-tiempo-wp' ),
+									'btn_text'       => __( 'Color de texto del botón', 'linea-de-tiempo-wp' ),
+									'btn_hover_bg'   => __( 'Color de fondo (Hover)', 'linea-de-tiempo-wp' ),
+									'btn_hover_text' => __( 'Color de texto (Hover)', 'linea-de-tiempo-wp' ),
+								];
+								foreach ( $btn_colors as $bkey => $blabel ) :
+									$bhex = str_starts_with( (string) $opts[ $bkey ], '#' ) ? (string) $opts[ $bkey ] : '#4f46e5';
+									?>
+									<div class="ldtwp-field">
+										<label for="ldtwp_<?php echo esc_attr( $bkey ); ?>"><strong><?php echo esc_html( $blabel ); ?></strong></label>
+										<div class="ldtwp-color-row">
+											<input type="color" value="<?php echo esc_attr( $bhex ); ?>" data-sync-input="#ldtwp_<?php echo esc_attr( $bkey ); ?>" />
+											<input type="text" id="ldtwp_<?php echo esc_attr( $bkey ); ?>" name="ldtwp[<?php echo esc_attr( $bkey ); ?>]" value="<?php echo esc_attr( (string) $opts[ $bkey ] ); ?>" class="ldtwp-input" />
+										</div>
+									</div>
+								<?php endforeach; ?>
+
+								<div class="ldtwp-field">
+									<label for="ldtwp_btn_font_size"><strong><?php esc_html_e( 'Tamaño de texto del botón (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
+									<input type="number" id="ldtwp_btn_font_size" name="ldtwp[btn_font_size]" value="<?php echo esc_attr( (string) $opts['btn_font_size'] ); ?>" min="11" max="24" class="ldtwp-input" />
+								</div>
+
+								<div class="ldtwp-field">
+									<label for="ldtwp_btn_font_weight"><strong><?php esc_html_e( 'Grosor de texto del botón', 'linea-de-tiempo-wp' ); ?></strong></label>
+									<select id="ldtwp_btn_font_weight" name="ldtwp[btn_font_weight]" class="ldtwp-select">
+										<option value="400" <?php selected( (int) $opts['btn_font_weight'], 400 ); ?>><?php esc_html_e( 'Normal (400)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="500" <?php selected( (int) $opts['btn_font_weight'], 500 ); ?>><?php esc_html_e( 'Medio (500)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="600" <?php selected( (int) $opts['btn_font_weight'], 600 ); ?>><?php esc_html_e( 'Semi-negrita (600)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="700" <?php selected( (int) $opts['btn_font_weight'], 700 ); ?>><?php esc_html_e( 'Negrita (700)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="800" <?php selected( (int) $opts['btn_font_weight'], 800 ); ?>><?php esc_html_e( 'Extra-negrita (800)', 'linea-de-tiempo-wp' ); ?></option>
+										<option value="900" <?php selected( (int) $opts['btn_font_weight'], 900 ); ?>><?php esc_html_e( 'Black (900)', 'linea-de-tiempo-wp' ); ?></option>
+									</select>
+								</div>
+							</div>
+						</div>
+
 						<!-- Gestor de Badges (Etiquetas Destacadas) -->
 						<div class="ldtwp-card-box">
 							<div class="ldtwp-badges-head">

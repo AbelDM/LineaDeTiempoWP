@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.3.0`
+- **Versión actual:** `1.4.0`
 
 ---
 
@@ -113,6 +113,12 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.4.0 — Badges Más Grandes, Sin Scrollbar, Tarjeta Dividida y Botón Configurable
+- **Badges más grandes y visibles:** píldoras destacadas ampliadas después del buscador en escritorio y móvil.
+- **Sin barra de scroll visible:** ocultamiento limpio de scrollbars en carrusel horizontal, navegación de hitos y navegador de años manteniendo el desplazamiento táctil y por flechas.
+- **Modo 1 tarjeta en Horizontal (split layout):** cuando `horizontal_visible="1"`, la información se muestra a la izquierda y la imagen/multimedia a la derecha en pantallas medianas y grandes.
+- **Personalización completa del botón «Leer Hito»:** color de fondo, color de texto, color de fondo hover, color de texto hover, tamaño de fuente y grosor tipográfico configurables en *Ajustes → Diseño, Skins y Dark Mode*.
 
 ### 1.3.0 — Tarjetas Uniformes Blancas, Línea Más Ancha y Columnas en Horizontal
 - **Tarjetas del mismo tamaño:** altura uniforme (`min-height: 230px`, `height: 100%` en grid/carrusel), recorte limpio de título/extracto y pie alineado al fondo.
