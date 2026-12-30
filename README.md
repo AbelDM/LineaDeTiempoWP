@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.7.0`
+- **Versión actual:** `1.8.0`
 
 ---
 
@@ -113,6 +113,12 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.8.0 — Contador Visible en Años, Flechas Sincronizadas, Ancho Adaptado y Popup de Badges
+- **Contador de alto contraste en etiquetas de años:** cuando un año tiene 2 o más hitos, el contador numérico se muestra claramente en la etiqueta del año (`.ldtwp-h-dot-count`).
+- **Sincronización exacta entre flechas Previo/Siguiente y etiquetas de año:** pulsar anterior/siguiente, usar teclas de dirección o deslizar el carrusel selecciona y centra automáticamente la etiqueta del año correspondiente.
+- **Tamaño adaptado a la cantidad de años:** la barra de controles y el carrusel horizontal se ajustan limpiamente a la cantidad de etiquetas de años presentes.
+- **Popup explicativo configurable en Badges (excepto TODOS):** cada Badge tiene un campo editable de descripción en *Ajustes → Diseño, Skins y Dark Mode* que se muestra en un popup limpio al hacer clic en esa etiqueta.
 
 ### 1.7.0 — Íconos Visibles en Marcadores y Contenedor Amplio Equilibrado
 - **Íconos visibles en el marcador de la línea:** cada marcador muestra el ícono SVG elegido (o imagen personalizada) junto al año del hito, tanto en hitos individuales como en años agrupados.

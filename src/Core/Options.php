@@ -74,33 +74,37 @@ final class Options {
 	/**
 	 * Badges (etiquetas destacadas) por defecto configurables.
 	 *
-	 * @return array<int, array{slug: string, label: string, color: string, text_color: string}>
+	 * @return array<int, array{slug: string, label: string, color: string, text_color: string, description: string}>
 	 */
 	public static function get_default_badges(): array {
 		return [
 			[
-				'slug'       => 'interno',
-				'label'      => 'INTERNO',
-				'color'      => '#D4AF37',
-				'text_color' => '#1e293b',
+				'slug'        => 'interno',
+				'label'       => 'INTERNO',
+				'color'       => '#D4AF37',
+				'text_color'  => '#1e293b',
+				'description' => 'Hitos, decisiones y avances originados dentro de la organización.',
 			],
 			[
-				'slug'       => 'externo',
-				'label'      => 'EXTERNO',
-				'color'      => '#38BDF8',
-				'text_color' => '#0f172a',
+				'slug'        => 'externo',
+				'label'       => 'EXTERNO',
+				'color'       => '#38BDF8',
+				'text_color'  => '#0f172a',
+				'description' => 'Eventos, alianzas y factores del entorno externo que impactan el proceso.',
 			],
 			[
-				'slug'       => 'contexto',
-				'label'      => 'CONTEXTO',
-				'color'      => '#F472B6',
-				'text_color' => '#0f172a',
+				'slug'        => 'contexto',
+				'label'       => 'CONTEXTO',
+				'color'       => '#F472B6',
+				'text_color'  => '#0f172a',
+				'description' => 'Antecedentes históricos y marco general que ayudan a comprender la evolución.',
 			],
 			[
-				'slug'       => 'acciones',
-				'label'      => 'ACCIONES',
-				'color'      => '#84CC16',
-				'text_color' => '#0f172a',
+				'slug'        => 'acciones',
+				'label'       => 'ACCIONES',
+				'color'       => '#84CC16',
+				'text_color'  => '#0f172a',
+				'description' => 'Iniciativas concretas, lanzamientos y medidas ejecutadas en cada etapa.',
 			],
 		];
 	}
@@ -396,17 +400,19 @@ final class Options {
 				if ( '' === $label ) {
 					continue;
 				}
-				$slug       = sanitize_title( (string) ( $badge['slug'] ?? $label ) );
-				$color      = self::sanitize_color( $badge['color'] ?? '#4f46e5', '#4f46e5' );
-				$text_color = self::sanitize_color( $badge['text_color'] ?? '#ffffff', '#ffffff' );
+				$slug        = sanitize_title( (string) ( $badge['slug'] ?? $label ) );
+				$color       = self::sanitize_color( $badge['color'] ?? '#4f46e5', '#4f46e5' );
+				$text_color  = self::sanitize_color( $badge['text_color'] ?? '#ffffff', '#ffffff' );
+				$description = sanitize_textarea_field( (string) ( $badge['description'] ?? '' ) );
 				if ( '' === $slug ) {
 					continue;
 				}
 				$clean_badges[] = [
-					'slug'       => $slug,
-					'label'      => $label,
-					'color'      => $color,
-					'text_color' => $text_color,
+					'slug'        => $slug,
+					'label'       => $label,
+					'color'       => $color,
+					'text_color'  => $text_color,
+					'description' => $description,
 				];
 			}
 		}

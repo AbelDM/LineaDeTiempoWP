@@ -132,6 +132,10 @@
 					<div class="ldtwp-badge-col-actions">
 						<button type="button" class="ldtwp-btn ldtwp-btn-danger ldtwp-remove-badge" title="Eliminar badge">&times;</button>
 					</div>
+					<div class="ldtwp-badge-col-desc">
+						<label>Explicación en popup (al hacer clic en este badge)</label>
+						<input type="text" name="ldtwp[badges][${idx}][description]" value="" class="ldtwp-input" placeholder="Ej: Qué significa esta etiqueta para el visitante..." />
+					</div>
 				`;
 				badgesEditor.appendChild(row);
 				bindSiblingColor(row);

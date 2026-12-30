@@ -785,8 +785,11 @@
 .ldtwp-horizontal-controls {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
-	margin-bottom: 1.25rem;
+	justify-content: center;
+	gap: 0.85rem;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto 1.35rem;
 }
 
 .ldtwp-wrapper .ldtwp-h-nav {
@@ -816,11 +819,13 @@
 
 .ldtwp-h-dots {
 	display: flex;
-	gap: 0.45rem;
+	align-items: center;
+	gap: 0.5rem;
 	overflow-x: auto;
 	padding: 0.25rem;
 	scrollbar-width: none;
-	flex: 1;
+	-ms-overflow-style: none;
+	flex: 0 1 auto;
 }
 
 .ldtwp-h-dots::-webkit-scrollbar {
@@ -830,36 +835,44 @@
 .ldtwp-wrapper .ldtwp-h-dot {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.35rem;
-	padding: 0.42rem 0.9rem !important;
+	gap: 0.4rem;
+	padding: 0.45rem 0.95rem !important;
 	border-radius: 999px !important;
 	border: 1px solid var(--ldtwp-border) !important;
 	background: var(--ldtwp-surface) !important;
-	color: var(--ldtwp-card-muted) !important;
-	font-size: 0.84rem !important;
+	color: var(--ldtwp-card-text) !important;
+	font-size: 0.86rem !important;
 	font-weight: 700 !important;
 	white-space: nowrap;
 	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .ldtwp-wrapper .ldtwp-h-dot-count {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 19px;
-	height: 19px;
-	padding: 0 5px;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
 	border-radius: 999px;
-	background: color-mix(in srgb, currentColor 16%, transparent);
-	font-style: normal;
-	font-size: 0.72rem;
+	background: var(--ldtwp-primary);
+	color: #ffffff;
+	font-size: 0.74rem;
 	font-weight: 800;
+	line-height: 1;
 }
 
 .ldtwp-wrapper .ldtwp-h-dot.is-active {
 	background: var(--ldtwp-primary) !important;
 	border-color: var(--ldtwp-primary) !important;
 	color: #ffffff !important;
+	transform: translateY(-1px);
+}
+
+.ldtwp-wrapper .ldtwp-h-dot.is-active .ldtwp-h-dot-count {
+	background: #ffffff;
+	color: var(--ldtwp-primary);
 }
 
 .ldtwp-horizontal-viewport {
@@ -878,6 +891,7 @@
 .ldtwp-layout-horizontal .ldtwp-items {
 	flex-direction: row;
 	align-items: stretch;
+	justify-content: safe center;
 	gap: 1.5rem;
 	position: relative;
 }
@@ -1534,4 +1548,43 @@
 	height: 100%;
 	border: 0;
 	display: block;
+}
+
+/* Badge Explanation Popup Modal */
+.ldtwp-badge-modal-dialog {
+	max-width: 480px;
+	text-align: center;
+	padding: 2rem 1.75rem 1.65rem;
+}
+
+.ldtwp-badge-modal-pill-wrap {
+	margin-bottom: 0.9rem;
+}
+
+.ldtwp-badge-modal-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.5rem 1.25rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.ldtwp-badge-modal-title {
+	margin: 0 0 0.75rem !important;
+	font-size: 1.3rem !important;
+}
+
+.ldtwp-badge-modal-desc {
+	margin: 0 0 1.4rem;
+	font-size: 0.98rem;
+	line-height: 1.65;
+	color: var(--ldtwp-card-muted);
+}
+
+.ldtwp-badge-modal-actions {
+	display: flex;
+	justify-content: center;
 }

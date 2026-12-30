@@ -260,6 +260,49 @@
 			}
 		};
 
+		// Popup explicativo al presionar una categoría/Badge (excepto TODOS).
+		const badgeModal = wrapper.querySelector('.ldtwp-badge-modal');
+		let openBadgePopup = null;
+		if (badgeModal) {
+			const bDialog = badgeModal.querySelector('.ldtwp-badge-modal-dialog');
+			const bPill = badgeModal.querySelector('.ldtwp-badge-modal-pill');
+			const bTitle = badgeModal.querySelector('.ldtwp-badge-modal-title');
+			const bDesc = badgeModal.querySelector('.ldtwp-badge-modal-desc');
+			let bLastTrigger = null;
+
+			const closeBadgeModal = () => {
+				badgeModal.hidden = true;
+				document.body.style.overflow = '';
+				if (bLastTrigger) bLastTrigger.focus?.();
+			};
+
+			openBadgePopup = (btn) => {
+				const desc = (btn.getAttribute('data-badge-desc') || '').trim();
+				if (!desc) return;
+				const label = btn.getAttribute('data-badge-label') || btn.textContent?.trim() || '';
+				const bg = btn.getAttribute('data-badge-bg') || '';
+				const fg = btn.getAttribute('data-badge-fg') || '';
+				bLastTrigger = btn;
+				if (bPill) {
+					bPill.textContent = label;
+					bPill.style.background = bg;
+					bPill.style.color = fg;
+				}
+				if (bTitle) bTitle.textContent = label;
+				if (bDesc) bDesc.textContent = desc;
+				badgeModal.hidden = false;
+				document.body.style.overflow = 'hidden';
+				bDialog?.focus();
+			};
+
+			badgeModal.querySelectorAll('[data-badge-modal-close]').forEach((el) => {
+				el.addEventListener('click', closeBadgeModal);
+			});
+			badgeModal.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape') closeBadgeModal();
+			});
+		}
+
 		searchInput?.addEventListener('input', applyFilters);
 		badgeBtns.forEach((btn) => {
 			btn.addEventListener('click', () => {
@@ -270,51 +313,118 @@
 					b.setAttribute('aria-pressed', String(active));
 				});
 				applyFilters();
+				if (activeBadge !== 'all' && typeof openBadgePopup === 'function') {
+					openBadgePopup(btn);
+				}
 			});
 		});
 
-		// 5. Horizontal Carousel + Keyboard Navigation.
+		// 5. Horizontal Carousel + Sync Active Year Pill with Prev/Next & Scroll.
 		const hViewport = wrapper.querySelector('.ldtwp-horizontal-viewport');
 		if (hViewport) {
 			const hDots = Array.from(wrapper.querySelectorAll('.ldtwp-h-dot'));
-			const scrollByCard = (dir) => {
-				const card = hViewport.querySelector('.ldtwp-item');
-				const step = card ? card.getBoundingClientRect().width + 24 : 360;
-				hViewport.scrollBy({
-					left: dir * step,
-					behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+			let currentSlideIdx = 0;
+			let isProgrammaticScroll = false;
+			let scrollReleaseTimer = null;
+
+			const getAllSlides = () => Array.from(hViewport.querySelectorAll('.ldtwp-items > .ldtwp-item'));
+
+			const setActiveDot = (idx, centerDot = true) => {
+				currentSlideIdx = idx;
+				hDots.forEach((d, i) => {
+					const active = i === idx;
+					d.classList.toggle('is-active', active);
+					d.setAttribute('aria-selected', String(active));
+					if (active && centerDot) {
+						d.scrollIntoView({
+							behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+							inline: 'center',
+							block: 'nearest',
+						});
+					}
 				});
 			};
 
-			wrapper.querySelector('.ldtwp-h-prev')?.addEventListener('click', () => scrollByCard(-1));
-			wrapper.querySelector('.ldtwp-h-next')?.addEventListener('click', () => scrollByCard(1));
+			const goToSlide = (idx) => {
+				const slides = getAllSlides();
+				if (!slides.length) return;
+				const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+				const target = slides[clamped];
+				if (!target) return;
+
+				isProgrammaticScroll = true;
+				clearTimeout(scrollReleaseTimer);
+				setActiveDot(clamped, true);
+
+				const leftPos = target.offsetLeft - hViewport.offsetLeft;
+				hViewport.scrollTo({
+					left: Math.max(0, leftPos),
+					behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+				});
+				scrollReleaseTimer = setTimeout(() => {
+					isProgrammaticScroll = false;
+				}, 450);
+			};
+
+			const stepSlide = (dir) => {
+				const slides = getAllSlides();
+				if (!slides.length) return;
+				let next = currentSlideIdx + dir;
+				// Saltar tarjetas ocultas por filtro si las hubiera.
+				while (next >= 0 && next < slides.length && slides[next].classList.contains('is-filtered-out')) {
+					next += dir;
+				}
+				if (next >= 0 && next < slides.length) {
+					goToSlide(next);
+				}
+			};
+
+			wrapper.querySelector('.ldtwp-h-prev')?.addEventListener('click', () => stepSlide(-1));
+			wrapper.querySelector('.ldtwp-h-next')?.addEventListener('click', () => stepSlide(1));
 
 			hDots.forEach((dot) => {
 				dot.addEventListener('click', () => {
 					const idx = parseInt(dot.getAttribute('data-slide-index') || '0', 10);
-					const target = hViewport.querySelectorAll('.ldtwp-item')[idx];
-					if (target) {
-						target.scrollIntoView({
-							behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-							inline: 'start',
-							block: 'nearest',
-						});
-						hDots.forEach((d) => {
-							const active = d === dot;
-							d.classList.toggle('is-active', active);
-							d.setAttribute('aria-selected', String(active));
-						});
-					}
+					goToSlide(idx);
 				});
 			});
+
+			let scrollRaf = false;
+			hViewport.addEventListener(
+				'scroll',
+				() => {
+					if (isProgrammaticScroll || scrollRaf) return;
+					scrollRaf = true;
+					window.requestAnimationFrame(() => {
+						scrollRaf = false;
+						const slides = getAllSlides();
+						if (!slides.length) return;
+						const vpLeft = hViewport.scrollLeft;
+						let bestIdx = currentSlideIdx;
+						let bestDist = Infinity;
+						slides.forEach((slide, i) => {
+							if (slide.classList.contains('is-filtered-out')) return;
+							const dist = Math.abs(slide.offsetLeft - vpLeft);
+							if (dist < bestDist) {
+								bestDist = dist;
+								bestIdx = i;
+							}
+						});
+						if (bestIdx !== currentSlideIdx) {
+							setActiveDot(bestIdx, true);
+						}
+					});
+				},
+				{ passive: true }
+			);
 
 			hViewport.addEventListener('keydown', (e) => {
 				if (e.key === 'ArrowRight') {
 					e.preventDefault();
-					scrollByCard(1);
+					stepSlide(1);
 				} else if (e.key === 'ArrowLeft') {
 					e.preventDefault();
-					scrollByCard(-1);
+					stepSlide(-1);
 				}
 			});
 

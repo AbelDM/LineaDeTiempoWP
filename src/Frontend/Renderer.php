@@ -231,6 +231,10 @@ final class Renderer {
 		if ( empty( $badges ) ) {
 			return;
 		}
+		$default_desc_map = [];
+		foreach ( Options::get_default_badges() as $db ) {
+			$default_desc_map[ $db['slug'] ] = $db['description'];
+		}
 		?>
 		<div class="ldtwp-badges-bar" role="group" aria-label="<?php esc_attr_e( 'Etiquetas destacadas', 'linea-de-tiempo-wp' ); ?>">
 			<button type="button" class="ldtwp-badge-pill ldtwp-badge-pill-all is-active" data-badge-filter="all" aria-pressed="true">
@@ -242,6 +246,9 @@ final class Renderer {
 				$label = (string) ( $badge['label'] ?? '' );
 				$bg    = (string) ( $badge['color'] ?? '#4f46e5' );
 				$fg    = (string) ( $badge['text_color'] ?? '#ffffff' );
+				$desc  = array_key_exists( 'description', $badge )
+					? (string) $badge['description']
+					: ( $default_desc_map[ $slug ] ?? '' );
 				if ( '' === $slug || '' === $label ) {
 					continue;
 				}
@@ -250,6 +257,10 @@ final class Renderer {
 					type="button"
 					class="ldtwp-badge-pill"
 					data-badge-filter="<?php echo esc_attr( $slug ); ?>"
+					data-badge-label="<?php echo esc_attr( $label ); ?>"
+					data-badge-desc="<?php echo esc_attr( $desc ); ?>"
+					data-badge-bg="<?php echo esc_attr( $bg ); ?>"
+					data-badge-fg="<?php echo esc_attr( $fg ); ?>"
 					aria-pressed="false"
 					style="--ldtwp-badge-bg:<?php echo esc_attr( $bg ); ?>;--ldtwp-badge-fg:<?php echo esc_attr( $fg ); ?>;"
 				>
@@ -305,7 +316,7 @@ final class Renderer {
 						>
 							<span><?php echo esc_html( $cluster['label'] ); ?></span>
 							<?php if ( $count > 1 ) : ?>
-								<em class="ldtwp-h-dot-count"><?php echo esc_html( (string) $count ); ?></em>
+								<span class="ldtwp-h-dot-count" aria-label="<?php echo esc_attr( sprintf( __( '%d hitos', 'linea-de-tiempo-wp' ), $count ) ); ?>"><?php echo esc_html( (string) $count ); ?></span>
 							<?php endif; ?>
 						</button>
 					<?php endforeach; ?>
@@ -783,6 +794,22 @@ final class Renderer {
 			<div class="ldtwp-video-modal-dialog" tabindex="-1">
 				<button type="button" class="ldtwp-modal-close ldtwp-video-modal-close" data-video-modal-close aria-label="<?php esc_attr_e( 'Cerrar video', 'linea-de-tiempo-wp' ); ?>">&times;</button>
 				<div class="ldtwp-video-modal-stage"></div>
+			</div>
+		</div>
+		<div class="ldtwp-modal ldtwp-badge-modal" id="<?php echo esc_attr( $uid . '-badge-modal' ); ?>" role="dialog" aria-modal="true" aria-labelledby="<?php echo esc_attr( $uid . '-badge-modal-title' ); ?>" hidden>
+			<div class="ldtwp-modal-backdrop" data-badge-modal-close></div>
+			<div class="ldtwp-modal-dialog ldtwp-badge-modal-dialog" tabindex="-1">
+				<button type="button" class="ldtwp-modal-close" data-badge-modal-close aria-label="<?php esc_attr_e( 'Cerrar explicación', 'linea-de-tiempo-wp' ); ?>">&times;</button>
+				<div class="ldtwp-badge-modal-pill-wrap">
+					<span class="ldtwp-badge-modal-pill"></span>
+				</div>
+				<h3 class="ldtwp-modal-title ldtwp-badge-modal-title" id="<?php echo esc_attr( $uid . '-badge-modal-title' ); ?>"></h3>
+				<p class="ldtwp-badge-modal-desc"></p>
+				<div class="ldtwp-badge-modal-actions">
+					<button type="button" class="ldtwp-read-more ldtwp-badge-modal-ok" data-badge-modal-close>
+						<?php esc_html_e( 'Ver hitos filtrados', 'linea-de-tiempo-wp' ); ?>
+					</button>
+				</div>
 			</div>
 		</div>
 		<?php

@@ -394,12 +394,19 @@ final class SettingsPage {
 							</div>
 							<div class="ldtwp-badges-editor" id="ldtwp_badges_editor">
 								<?php
+								$default_badges_map = [];
+								foreach ( Options::get_default_badges() as $db ) {
+									$default_badges_map[ $db['slug'] ] = $db['description'];
+								}
 								$badges_list = is_array( $opts['badges'] ?? null ) && ! empty( $opts['badges'] ) ? $opts['badges'] : Options::get_default_badges();
 								foreach ( $badges_list as $idx => $badge ) :
 									$b_slug  = (string) ( $badge['slug'] ?? sanitize_title( (string) ( $badge['label'] ?? '' ) ) );
 									$b_label = (string) ( $badge['label'] ?? '' );
 									$b_color = (string) ( $badge['color'] ?? '#4f46e5' );
 									$b_text  = (string) ( $badge['text_color'] ?? '#ffffff' );
+									$b_desc  = array_key_exists( 'description', $badge )
+										? (string) $badge['description']
+										: ( $default_badges_map[ $b_slug ] ?? '' );
 									?>
 									<div class="ldtwp-badge-row" data-badge-row>
 										<input type="hidden" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][slug]" value="<?php echo esc_attr( $b_slug ); ?>" />
@@ -423,6 +430,10 @@ final class SettingsPage {
 										</div>
 										<div class="ldtwp-badge-col-actions">
 											<button type="button" class="ldtwp-btn ldtwp-btn-danger ldtwp-remove-badge" title="<?php esc_attr_e( 'Eliminar badge', 'linea-de-tiempo-wp' ); ?>">&times;</button>
+										</div>
+										<div class="ldtwp-badge-col-desc">
+											<label><?php esc_html_e( 'Explicación en popup (al hacer clic en este badge)', 'linea-de-tiempo-wp' ); ?></label>
+											<input type="text" name="ldtwp[badges][<?php echo esc_attr( (string) $idx ); ?>][description]" value="<?php echo esc_attr( $b_desc ); ?>" class="ldtwp-input" placeholder="<?php esc_attr_e( 'Ej: Qué significa esta etiqueta para el visitante...', 'linea-de-tiempo-wp' ); ?>" />
 										</div>
 									</div>
 								<?php endforeach; ?>

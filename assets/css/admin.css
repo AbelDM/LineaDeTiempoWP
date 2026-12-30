@@ -662,6 +662,10 @@ tr.ldtwp-dragging {
 	font-size: 1.2rem;
 }
 
+.ldtwp-badge-col-desc {
+	grid-column: 1 / -1;
+}
+
 @media (max-width: 780px) {
 	.ldtwp-badge-row {
 		grid-template-columns: 1fr;
