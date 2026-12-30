@@ -67,21 +67,25 @@
 	}
 
 	/**
-	 * Inicializa Video Lazy Facade (carga iframe/video solo al hacer clic).
+	 * Inicializa Video Lazy Facade: al hacer clic abre el video en un popup individual.
 	 */
-	function initVideoFacades(root) {
+	function initVideoFacades(root, openVideoPopup) {
 		root.querySelectorAll('.ldtwp-video-facade:not([data-vid-init])').forEach((facade) => {
 			facade.setAttribute('data-vid-init', '1');
-			const playBtn = facade.querySelector('.ldtwp-video-play');
-			if (!playBtn) return;
-
-			playBtn.addEventListener('click', () => {
+			const triggerPlay = (e) => {
+				e.stopPropagation();
 				const url = facade.getAttribute('data-video-url') || '';
-				const el = createVideoElement(url);
-				if (!el) return;
-				facade.innerHTML = '';
-				facade.appendChild(el);
-			});
+				if (!url) return;
+				if (typeof openVideoPopup === 'function') {
+					openVideoPopup(url, facade);
+				} else {
+					const el = createVideoElement(url);
+					if (!el) return;
+					facade.innerHTML = '';
+					facade.appendChild(el);
+				}
+			};
+			facade.addEventListener('click', triggerPlay);
 		});
 	}
 
@@ -120,8 +124,42 @@
 		if (wrapper.getAttribute('data-ldtwp-booted') === '1') return;
 		wrapper.setAttribute('data-ldtwp-booted', '1');
 
+		// Popup individual exclusivo para videos.
+		const videoModal = wrapper.querySelector('.ldtwp-video-modal');
+		let openVideoPopup = null;
+		if (videoModal) {
+			const vDialog = videoModal.querySelector('.ldtwp-video-modal-dialog');
+			const vStage = videoModal.querySelector('.ldtwp-video-modal-stage');
+			let vLastTrigger = null;
+
+			const closeVideoModal = () => {
+				videoModal.hidden = true;
+				if (vStage) vStage.innerHTML = '';
+				document.body.style.overflow = '';
+				if (vLastTrigger) vLastTrigger.focus?.();
+			};
+
+			openVideoPopup = (url, trigger) => {
+				const el = createVideoElement(url);
+				if (!el || !vStage) return;
+				vLastTrigger = trigger || null;
+				vStage.innerHTML = '';
+				vStage.appendChild(el);
+				videoModal.hidden = false;
+				document.body.style.overflow = 'hidden';
+				vDialog?.focus();
+			};
+
+			videoModal.querySelectorAll('[data-video-modal-close]').forEach((el) => {
+				el.addEventListener('click', closeVideoModal);
+			});
+			videoModal.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape') closeVideoModal();
+			});
+		}
+
 		initGalleries(wrapper);
-		initVideoFacades(wrapper);
+		initVideoFacades(wrapper, openVideoPopup);
 		initAnimations(wrapper);
 
 		// 1. Dark Mode Toggle.
@@ -398,7 +436,7 @@
 			};
 
 			wrapper.addEventListener('click', (e) => {
-				if (e.target.closest('.ldtwp-gal-btn, .ldtwp-video-play, a, input, form')) return;
+				if (e.target.closest('.ldtwp-gal-btn, .ldtwp-video-facade, .ldtwp-video-play, a, input, form')) return;
 				const trigger = e.target.closest('.ldtwp-open-modal');
 				if (!trigger) return;
 				try {
@@ -463,7 +501,7 @@
 						itemsContainer.insertAdjacentHTML('beforeend', json.data.html);
 						wrapper.setAttribute('data-page', String(nextPage));
 						initGalleries(wrapper);
-						initVideoFacades(wrapper);
+						initVideoFacades(wrapper, openVideoPopup);
 						initAnimations(wrapper);
 						applyFilters();
 

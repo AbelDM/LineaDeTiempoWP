@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.4.0`
+- **Versión actual:** `1.5.0`
 
 ---
 
@@ -113,6 +113,11 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.5.0 — Flechas Más Grandes, Fila de Solo Años y Popup Individual de Video
+- **Flechas de navegación más grandes y visibles:** botones anterior/siguiente ampliados a `54px` en escritorio (`46px` en móvil) con alto contraste y flechas SVG nítidas.
+- **Etiquetas de años limpias:** la barra de navegación del carrusel horizontal muestra únicamente los **años**, mientras cada tarjeta conserva la fecha completa (**día, mes y año**) según los campos llenados.
+- **Popup individual para videos:** al hacer clic en el video de un hito, el reproductor se abre directamente en un modal cinematográfico individual (16:9) sin mezclar con el resto de la tarjeta.
 
 ### 1.4.0 — Badges Más Grandes, Sin Scrollbar, Tarjeta Dividida y Botón Configurable
 - **Badges más grandes y visibles:** píldoras destacadas ampliadas después del buscador en escritorio y móvil.

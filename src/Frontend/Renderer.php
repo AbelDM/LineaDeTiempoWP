@@ -273,8 +273,10 @@ final class Renderer {
 		?>
 		<div class="ldtwp-horizontal-shell">
 			<div class="ldtwp-horizontal-controls">
-				<button type="button" class="ldtwp-h-nav ldtwp-h-prev" aria-label="<?php esc_attr_e( 'Historia anterior', 'linea-de-tiempo-wp' ); ?>">&#8592;</button>
-				<div class="ldtwp-h-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navegación de hitos', 'linea-de-tiempo-wp' ); ?>">
+				<button type="button" class="ldtwp-h-nav ldtwp-h-prev" aria-label="<?php esc_attr_e( 'Historia anterior', 'linea-de-tiempo-wp' ); ?>">
+					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+				</button>
+				<div class="ldtwp-h-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navegación por años', 'linea-de-tiempo-wp' ); ?>">
 					<?php foreach ( $items as $idx => $item ) : ?>
 						<button
 							type="button"
@@ -282,13 +284,15 @@ final class Renderer {
 							role="tab"
 							aria-selected="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
 							data-slide-index="<?php echo esc_attr( (string) $idx ); ?>"
-							title="<?php echo esc_attr( $item['date_label'] . ' — ' . $item['title'] ); ?>"
+							title="<?php echo esc_attr( $item['group_label'] . ' — ' . $item['title'] ); ?>"
 						>
-							<span><?php echo esc_html( $item['date_label'] ); ?></span>
+							<span><?php echo esc_html( $item['group_label'] ); ?></span>
 						</button>
 					<?php endforeach; ?>
 				</div>
-				<button type="button" class="ldtwp-h-nav ldtwp-h-next" aria-label="<?php esc_attr_e( 'Historia siguiente', 'linea-de-tiempo-wp' ); ?>">&#8594;</button>
+				<button type="button" class="ldtwp-h-nav ldtwp-h-next" aria-label="<?php esc_attr_e( 'Historia siguiente', 'linea-de-tiempo-wp' ); ?>">
+					<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+				</button>
 			</div>
 
 			<div class="ldtwp-horizontal-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Carrusel cronológico horizontal', 'linea-de-tiempo-wp' ); ?>">
@@ -608,6 +612,13 @@ final class Renderer {
 				<h2 class="ldtwp-modal-title" id="<?php echo esc_attr( $uid . '-modal-title' ); ?>"></h2>
 				<div class="ldtwp-modal-media"></div>
 				<div class="ldtwp-modal-content"></div>
+			</div>
+		</div>
+		<div class="ldtwp-modal ldtwp-video-modal" id="<?php echo esc_attr( $uid . '-video-modal' ); ?>" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Reproductor de video', 'linea-de-tiempo-wp' ); ?>" hidden>
+			<div class="ldtwp-modal-backdrop" data-video-modal-close></div>
+			<div class="ldtwp-video-modal-dialog" tabindex="-1">
+				<button type="button" class="ldtwp-modal-close ldtwp-video-modal-close" data-video-modal-close aria-label="<?php esc_attr_e( 'Cerrar video', 'linea-de-tiempo-wp' ); ?>">&times;</button>
+				<div class="ldtwp-video-modal-stage"></div>
 			</div>
 		</div>
 		<?php
