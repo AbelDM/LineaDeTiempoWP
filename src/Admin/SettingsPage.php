@@ -469,13 +469,9 @@ final class SettingsPage {
 								</div>
 
 								<div class="ldtwp-field">
-									<label for="ldtwp_container_max_width"><strong><?php esc_html_e( 'Ancho máximo cuando Ancho Completo está desactivado (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
+									<label for="ldtwp_container_max_width"><strong><?php esc_html_e( 'Ancho máximo del contenedor (px)', 'linea-de-tiempo-wp' ); ?></strong></label>
 									<input type="number" id="ldtwp_container_max_width" name="ldtwp[container_max_width]" value="<?php echo esc_attr( (string) $opts['container_max_width'] ); ?>" min="600" max="2400" class="ldtwp-input" />
 								</div>
-							</div>
-
-							<div class="ldtwp-toggles-grid">
-								<?php self::render_toggle( 'full_width', __( 'Ancho completo de pantalla / sitio (100% Full Width)', 'linea-de-tiempo-wp' ), (bool) $opts['full_width'] ); ?>
 							</div>
 						</div>
 					</div>

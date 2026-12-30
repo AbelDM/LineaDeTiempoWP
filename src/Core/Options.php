@@ -163,8 +163,7 @@ final class Options {
 			'body_size'            => 15,
 			'date_size'            => 13,
 			'item_spacing'         => 32,
-			'full_width'           => true,
-			'container_max_width'  => 1360,
+			'container_max_width'  => 1440,
 
 			// Funcionalidades superiores y Avanzado.
 			'scroll_progress'      => true,
@@ -420,7 +419,6 @@ final class Options {
 		$clean['body_size']           = max( 12, min( 24, absint( $input['body_size'] ?? $defaults['body_size'] ) ) );
 		$clean['date_size']           = max( 10, min( 20, absint( $input['date_size'] ?? $defaults['date_size'] ) ) );
 		$clean['item_spacing']        = max( 12, min( 96, absint( $input['item_spacing'] ?? $defaults['item_spacing'] ) ) );
-		$clean['full_width']          = array_key_exists( 'full_width', $input ) ? ! empty( $input['full_width'] ) : false;
 		$clean['container_max_width'] = max( 600, min( 2400, absint( $input['container_max_width'] ?? $defaults['container_max_width'] ) ) );
 
 		// Funciones avanzadas y SEO.

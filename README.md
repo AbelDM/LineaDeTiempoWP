@@ -7,7 +7,7 @@ Plugin profesional de líneas de tiempo interactivas para WordPress desarrollado
 - **Servidor de actualizaciones automáticas:** [github.com/AbelDM/wp-plugins-updates](https://github.com/AbelDM/wp-plugins-updates/tree/main/linea-de-tiempo-wp)
 - **Soporte Directo (WhatsApp):** [+51 994447715](https://wa.me/51994447715)
 - **Slug / Text Domain:** `linea-de-tiempo-wp`
-- **Versión actual:** `1.6.0`
+- **Versión actual:** `1.7.0`
 
 ---
 
@@ -113,6 +113,11 @@ El plugin integra un sistema nativo conectado al repositorio central de actualiz
 ---
 
 ## Historial de Cambios (Changelog)
+
+### 1.7.0 — Íconos Visibles en Marcadores y Contenedor Amplio Equilibrado
+- **Íconos visibles en el marcador de la línea:** cada marcador muestra el ícono SVG elegido (o imagen personalizada) junto al año del hito, tanto en hitos individuales como en años agrupados.
+- **Reversión de ancho completo `100vw`:** la línea de tiempo vuelve a respetar el contenedor del sitio sin desbordarse a pantalla completa.
+- **Línea de tiempo ligeramente más ancha:** contenedor por defecto ajustado a `1440px` y grosor del eje central/horizontal reforzado a `8px`.
 
 ### 1.6.0 — Ancho Completo, Agrupación Creativa por Año, Línea Horizontal Continua y Flechas Configurables
 - **Ancho completo del sitio / pantalla (Full Width):** la línea de tiempo se expande al 100% del ancho de pantalla (opción activable/desactivable en *Ajustes → Tipografía y Espaciado*).

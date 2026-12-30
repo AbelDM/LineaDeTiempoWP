@@ -83,9 +83,6 @@ final class Renderer {
 			'ldtwp-theme-' . $config['dark_mode'],
 			'ldtwp-anim-' . $config['animation'],
 		];
-		if ( ! empty( $opts['full_width'] ) ) {
-			$classes[] = 'ldtwp-full-width';
-		}
 		if ( 'horizontal' === $config['layout'] && 1 === (int) $config['horizontal_visible'] ) {
 			$classes[] = 'ldtwp-h-single';
 		}
@@ -361,6 +358,7 @@ final class Renderer {
 							data-ldtwp-cluster
 						>
 							<div class="ldtwp-node ldtwp-node-cluster" aria-hidden="true">
+								<?php echo self::render_node_icon_html( $first_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<span class="ldtwp-node-year"><?php echo esc_html( $cluster['label'] ); ?></span>
 								<span class="ldtwp-node-count"><?php echo esc_html( (string) $count ); ?></span>
 							</div>
@@ -531,9 +529,7 @@ final class Renderer {
 				data-search="<?php echo esc_attr( $search_str ); ?>"
 			>
 				<div class="ldtwp-node" aria-hidden="true">
-					<?php if ( '' !== $item['icon_image'] ) : ?>
-						<img src="<?php echo esc_url( $item['icon_image'] ); ?>" alt="" class="ldtwp-node-img" loading="lazy" />
-					<?php endif; ?>
+					<?php echo self::render_node_icon_html( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<span class="ldtwp-node-year"><?php echo esc_html( (string) $item['group_label'] ); ?></span>
 				</div>
 
@@ -542,6 +538,29 @@ final class Renderer {
 			<?php
 		}
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Renderiza el ícono SVG o imagen personalizada del marcador sobre la línea.
+	 *
+	 * @param array<string, mixed> $item Historia mapeada.
+	 * @return string
+	 */
+	private static function render_node_icon_html( array $item ): string {
+		if ( '' !== (string) ( $item['icon_image'] ?? '' ) ) {
+			return '<img src="' . esc_url( (string) $item['icon_image'] ) . '" alt="" class="ldtwp-node-img" loading="lazy" />';
+		}
+
+		$icons       = Metaboxes::get_preset_icons();
+		$icon_key    = isset( $icons[ (string) ( $item['icon'] ?? '' ) ] ) ? (string) $item['icon'] : 'dot';
+		$allowed_svg = [
+			'path'   => [ 'fill' => true, 'd' => true ],
+			'circle' => [ 'cx' => true, 'cy' => true, 'r' => true, 'fill' => true ],
+		];
+
+		return '<svg class="ldtwp-node-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
+			. wp_kses( $icons[ $icon_key ]['path'], $allowed_svg )
+			. '</svg>';
 	}
 
 	/**
